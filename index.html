@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="小小书架：为 0–6 岁孩子挑真正适合共读的书。按年龄、主题和陪读时间找书，少一点选择困难，多一点一起读书的时间。">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>小小书架 · 0–6 岁孩子的选书桌</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#library">跳到书单</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="小小书架首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>小小书架</span>
+    </a>
+    <nav class="header-nav" aria-label="主导航">
+      <a href="#library">按年龄找书</a>
+      <a href="#how">我们怎么选</a>
+      <button class="text-button" type="button" data-open-submit>推荐一本书</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> 给 0–6 岁孩子的选书桌</p>
+        <h1 id="hero-title">今天，和孩子<br>读哪一本？</h1>
+        <p class="hero-lead">把年龄、兴趣和今天的时间告诉我们。<br class="desktop-break">从一本合适的书开始，不用在无数书单里迷路。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#library">开始选书 <span aria-hidden="true">↘</span></a>
+          <button class="button button-quiet" type="button" id="surprise-button"><span aria-hidden="true">✳</span> 帮我随机挑一本</button>
+        </div>
+        <div class="hero-note">
+          <span class="note-line"></span>
+          <p>不追“必读榜单”，只留下适合一起读、愿意再读一次的书。</p>
+        </div>
+      </div>
+
+      <div class="hero-still-life" aria-label="三本儿童读物和一盏台灯组成的插画">
+        <div class="lamp" aria-hidden="true"><span class="lamp-shade"></span><span class="lamp-stem"></span><span class="lamp-base"></span></div>
+        <div class="book book-one" aria-hidden="true"><span>一起看<br>世界</span></div>
+        <div class="book book-two" aria-hidden="true"><span>晚安，<br>小月亮</span></div>
+        <div class="book book-three" aria-hidden="true"><span>摸摸<br>小动物</span></div>
+        <span class="still-caption">一盏灯，一本书，一段两个人的时间。</span>
+      </div>
+    </section>
+
+    <section class="age-strip" aria-labelledby="age-title">
+      <div class="section-kicker"><span>01</span><h2 id="age-title">先选年龄</h2></div>
+      <div class="age-grid" id="age-shortcuts">
+        <button type="button" data-age="0-1"><strong>0–1</strong><span>看一看，摸一摸</span></button>
+        <button type="button" data-age="1-2"><strong>1–2</strong><span>听声音，说词语</span></button>
+        <button type="button" data-age="2-3"><strong>2–3</strong><span>认识日常，接话</span></button>
+        <button type="button" data-age="3-4"><strong>3–4</strong><span>讲故事，认情绪</span></button>
+        <button type="button" data-age="4-5"><strong>4–5</strong><span>问为什么，玩想象</span></button>
+        <button type="button" data-age="5-6"><strong>5–6</strong><span>读情节，说想法</span></button>
+      </div>
+    </section>
+
+    <section class="library section-shell" id="library" aria-labelledby="library-title">
+      <div class="library-heading">
+        <div>
+          <div class="section-kicker"><span>02</span><h2 id="library-title">书架上的书</h2></div>
+          <p id="result-summary" class="result-summary" aria-live="polite">正在把书摆上书架…</p>
+        </div>
+        <div class="search-box">
+          <label for="search-input">找书名、作者或主题</label>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+            <input id="search-input" type="search" placeholder="比如：月亮、动物、睡前" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-group" aria-label="按年龄筛选">
+          <button class="filter-chip is-active" type="button" data-filter-age="all" aria-pressed="true">全部年龄</button>
+          <button class="filter-chip" type="button" data-filter-age="0-1" aria-pressed="false">0–1 岁</button>
+          <button class="filter-chip" type="button" data-filter-age="1-2" aria-pressed="false">1–2 岁</button>
+          <button class="filter-chip" type="button" data-filter-age="2-3" aria-pressed="false">2–3 岁</button>
+          <button class="filter-chip" type="button" data-filter-age="3-4" aria-pressed="false">3–4 岁</button>
+          <button class="filter-chip" type="button" data-filter-age="4-5" aria-pressed="false">4–5 岁</button>
+          <button class="filter-chip" type="button" data-filter-age="5-6" aria-pressed="false">5–6 岁</button>
+        </div>
+        <label class="favorite-toggle">
+          <input type="checkbox" id="favorites-only">
+          <span>只看我收藏的</span>
+        </label>
+      </div>
+
+      <div class="category-row" id="category-filters" aria-label="按主题筛选"></div>
+
+      <div id="book-grid" class="book-grid"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <span aria-hidden="true">▤</span>
+        <h3>这个格子里还没有书</h3>
+        <p>换一个年龄或主题试试，也可以告诉我们你想找什么。</p>
+        <button class="button button-primary" type="button" id="reset-filters">看看全部书</button>
+      </div>
+    </section>
+
+    <section class="how-section" id="how" aria-labelledby="how-title">
+      <div class="how-intro">
+        <div class="section-kicker light"><span>03</span><h2 id="how-title">书单不是越长越好</h2></div>
+        <p>我们把公开平台上的讨论当作线索，而不是答案。每本书都要经过人工核对，留下能维护、能解释的推荐理由。</p>
+        <button class="button button-paper" type="button" data-open-method>查看选书方法 <span aria-hidden="true">↗</span></button>
+      </div>
+      <ol class="method-list">
+        <li><span>01</span><div><h3>先收集线索</h3><p>记录抖音、小红书、贴吧等公开页面里的书名与讨论，保留来源链接。</p></div></li>
+        <li><span>02</span><div><h3>再核对书目</h3><p>确认作者、适读年龄、版本和ISBN，剔除营销口号与重复内容。</p></div></li>
+        <li><span>03</span><div><h3>最后写给家长</h3><p>说明为什么值得读、怎么共读，以及它不适合什么样的阅读目标。</p></div></li>
+      </ol>
+    </section>
+
+    <section class="contribute section-shell" aria-labelledby="contribute-title">
+      <div class="contribute-copy">
+        <p class="eyebrow"><span></span> 一起把书架补满</p>
+        <h2 id="contribute-title">你家孩子反复读的，<br>也许正是别人在找的。</h2>
+      </div>
+      <div class="contribute-action">
+        <p>推荐一本书，写下孩子为什么喜欢。提交先保存在你的浏览器里，可以导出给维护者审核。</p>
+        <button class="button button-primary" type="button" data-open-submit>推荐这本书 <span aria-hidden="true">＋</span></button>
+        <small>无需登录 · 不会上传个人信息</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>小小书架</span></a>
+      <p>让 0–6 岁的每一次共读，都更容易开始。</p>
+      <div class="footer-links"><a href="#library">书单</a><button type="button" class="text-button" data-open-method>选书方法</button><a href="admin.html">维护台</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 小小书架</span><span>内容为人工整理，不构成医疗或发展评估建议。</span></div>
+  </footer>
+
+  <dialog id="book-dialog" class="book-dialog" aria-labelledby="dialog-book-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="关闭详情">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <dialog id="submit-dialog" class="submit-dialog" aria-labelledby="submit-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="关闭推荐表单">×</button>
+    <p class="eyebrow"><span></span> 家长推荐</p>
+    <h2 id="submit-title">把好书放上公共书架</h2>
+    <p class="dialog-lead">先别写太长，一本书 + 一个真实的理由就够了。</p>
+    <form id="submit-form">
+      <label>书名 <input name="title" required maxlength="80" placeholder="孩子最喜欢的那本"></label>
+      <label>作者 <input name="author" maxlength="80" placeholder="不知道可以留空"></label>
+      <div class="form-row">
+        <label>适合年龄 <select name="age" required><option value="">请选择</option><option>0–1 岁</option><option>1–2 岁</option><option>2–3 岁</option><option>3–4 岁</option><option>4–5 岁</option><option>5–6 岁</option></select></label>
+        <label>来源链接 <input name="source_url" type="url" placeholder="https://…（选填）"></label>
+      </div>
+      <label>为什么推荐 <textarea name="reason" required minlength="10" maxlength="500" rows="4" placeholder="比如：孩子每次看到小鸭子都会跟着喊，读完后还会自己翻回去找。"></textarea></label>
+      <div class="form-actions"><button class="button button-primary" type="submit">保存推荐</button><button class="button button-quiet" type="button" id="export-submissions">导出待审核 JSON</button></div>
+      <p class="form-status" id="form-status" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="method-dialog" class="method-dialog" aria-labelledby="method-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="关闭选书方法">×</button>
+    <p class="eyebrow"><span></span> 选书方法</p>
+    <h2 id="method-title">平台给线索，编辑做判断</h2>
+    <div class="method-prose">
+      <h3>1. 采集公开信息</h3><p>用书名、年龄段和共读场景检索公开内容，只记录链接、标题和可见摘要。不绕过登录、验证码或访问控制。</p>
+      <h3>2. 核对书目信息</h3><p>以出版社、图书馆目录、ISBN 和 Open Library 为书目依据。平台热度不等于适读性，同一标题的不同版本会分开核对。</p>
+      <h3>3. 人工写出推荐理由</h3><p>每条推荐都写明适合年龄、共读方式和具体理由。未核对的信息标为待审核，不直接进入公开书单。</p>
+      <h3>4. 持续修正</h3><p>绝版、版本变化、错误年龄和重复书目会定期清理。家长推荐进入审核队列，不会自动发布。</p>
+    </div>
+    <p class="method-note">当前首批书单为人工整理的起始数据，不是平台批量采集结果。采集工具和维护规范见项目文档。</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data/books.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+name: Validate book data
+
+on:
+  push:
+    paths:
+      - 'data/books.json'
+      - 'data/queries.json'
+      - 'scripts/**'
+  pull_request:
+    paths:
+      - 'data/books.json'
+      - 'data/queries.json'
+      - 'scripts/**'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate JSON
+        run: |
+          python -m json.tool data/books.json > /dev/null
+          python -m json.tool data/queries.json > /dev/null
+      - name: Validate and generate browser data
+        run: python scripts/build_data.py
+      - name: Check generated file is current
+        run: git diff --exit-code -- data/books.js
+      - name: Compile scripts
+        run: python -m py_compile scripts/build_data.py scripts/collect.py

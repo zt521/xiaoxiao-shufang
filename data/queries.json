@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "queries": [
+    {"platform": "douyin", "keyword": "0到1岁宝宝绘本推荐", "scene": "认知启蒙"},
+    {"platform": "douyin", "keyword": "2到3岁绘本 家长真实推荐", "scene": "语言表达"},
+    {"platform": "douyin", "keyword": "3到6岁睡前绘本", "scene": "睡前共读"},
+    {"platform": "xiaohongshu", "keyword": "0-6岁绘本年龄书单", "scene": "年龄书单"},
+    {"platform": "xiaohongshu", "keyword": "孩子反复读的绘本", "scene": "复读动机"},
+    {"platform": "xiaohongshu", "keyword": "绘本共读技巧", "scene": "共读方法"},
+    {"platform": "tieba", "keyword": "绘本 推荐 4岁", "scene": "家长讨论"},
+    {"platform": "tieba", "keyword": "幼儿绘本 书单", "scene": "绘本讨论"}
+  ]
+}

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.xl-taste/
+data/raw/*
+!data/raw/.gitkeep
+data/manual-pages/*
+!data/manual-pages/.gitkeep

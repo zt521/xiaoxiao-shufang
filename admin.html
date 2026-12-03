@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>维护台 · 小小书架</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>小小书架</span></a>
+    <nav class="header-nav" aria-label="主导航"><a href="./">返回书架</a><a href="docs/CONTENT_OPS.md" target="_blank" rel="noopener">维护规范</a></nav>
+  </header>
+  <main class="admin-shell">
+    <p class="eyebrow"><span></span> 内容维护台</p>
+    <h1>待审核的家长推荐</h1>
+    <p class="admin-lead">这里读取当前浏览器中保存的推荐。它只是本地暂存区，不是服务器数据库；清除浏览器数据前，请先导出 JSON。正式维护流程见项目文档。</p>
+    <section class="admin-panel">
+      <h2>本地推荐队列</h2>
+      <div class="admin-actions"><button class="button button-primary" type="button" id="export-button">导出全部 JSON</button><button class="button button-quiet" type="button" id="clear-button">清空本地队列</button></div>
+      <div id="submission-list" class="submission-list"></div>
+      <p id="admin-status" role="status"></p>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

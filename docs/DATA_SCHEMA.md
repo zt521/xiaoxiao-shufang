@@ -1,0 +1,112 @@
+# 数据结构与添加书籍
+
+## 1. 唯一事实源
+
+`data/books.json` 是书库唯一事实源。不要手工修改 `data/books.js`，它由构建脚本生成。
+
+修改后执行：
+
+```powershell
+python scripts/build_data.py
+```
+
+脚本会检查必填字段、年龄范围、重复 ID、ISBN 格式和正文长度。未通过的记录不会生成到浏览器数据包。
+
+## 2. 顶层结构
+
+```json
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-03",
+  "books": []
+}
+```
+
+## 3. 单本书字段
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `id` | string | 是 | 全站唯一，建议 kebab-case 英文 |
+| `title` | string | 是 | 中文书名 |
+| `original_title` | string | 否 | 原作名 |
+| `author` | string | 是 | 作者，未知时写“待核对” |
+| `illustrator` | string | 否 | 绘者 |
+| `age_min` | integer | 是 | 最小适读月龄对应的周岁下界，0–6 |
+| `age_max` | integer | 是 | 最大适读年龄，0–6，且不小于最小值 |
+| `categories` | string[] | 是 | 主题，建议 1–2 个 |
+| `tags` | string[] | 是 | 装帧、互动方式、场景等 |
+| `summary` | string | 是 | 70–110 字内容概括 |
+| `why_read` | string | 是 | 50–80 字推荐理由 |
+| `reading_tip` | string | 是 | 一个具体共读动作 |
+| `minutes` | integer | 是 | 单次参考分钟数 |
+| `difficulty` | string | 是 | 陪读 / 共读 / 自主翻看 |
+| `cover_url` | string | 是 | 封面 URL，未知时可为空 |
+| `isbn` | string | 是 | 13 位 ISBN，未知时为空字符串 |
+| `publisher` | string | 否 | 出版社 |
+| `published_year` | integer | 否 | 出版年，未知写 0 |
+| `source_type` | string | 是 | 当前为 `editorial_seed` |
+| `source_urls` | string[] | 是 | 书目核对来源 |
+| `review_status` | string | 是 | 仅 `approved` 会公开 |
+| `featured` | boolean | 是 | 是否重点推荐 |
+| `added_at` | string | 是 | ISO 日期 |
+
+## 4. 示例
+
+```json
+{
+  "id": "example-book",
+  "title": "示例书名",
+  "original_title": "",
+  "author": "作者名",
+  "illustrator": "绘者名",
+  "age_min": 2,
+  "age_max": 3,
+  "categories": ["认知", "语言"],
+  "tags": ["纸板书", "指认"],
+  "summary": "用清楚的画面和简短重复的文字，陪孩子认识生活中的常见事物。文字不堆叠，适合停下来指认、模仿和接话。",
+  "why_read": "把日常认知变成可以反复玩的共读游戏，家长容易接，孩子也容易从熟悉的画面里获得回应。",
+  "reading_tip": "读第一遍只指图不提问；第二遍每翻一页，等孩子先说出他看到的东西。",
+  "minutes": 5,
+  "difficulty": "陪读",
+  "cover_url": "",
+  "isbn": "",
+  "publisher": "",
+  "published_year": 0,
+  "source_type": "editorial_seed",
+  "source_urls": [],
+  "review_status": "pending",
+  "featured": false,
+  "added_at": "2026-12-03"
+}
+```
+
+## 5. 年龄规则
+
+- 0–1：高对比、黑白或简单彩色、厚纸板、可触摸
+- 1–2：拟声词、熟悉事物、简单动作与因果
+- 2–3：生活常规、情绪命名、短句重复
+- 3–4：完整小故事、想象游戏、基础情绪与社交
+- 4–5：情节推进、幽默、提问与观察
+- 5–6：更长叙事、主题讨论、桥梁书过渡
+
+年龄按六个明确区间精确匹配：`0-1`、`1-2`、`2-3`、`3-4`、`4-5`、`5-6`。同一本书如需覆盖更宽年龄，可在推荐理由中说明，但筛选区间保持唯一，避免结果重复。
+
+## 6. 家长推荐如何进入书库
+
+1. 家长在本地保存并导出 JSON
+2. 维护者核对来源与书目
+3. 按本规范创建书记录，`review_status` 先写 `pending`
+4. 完成内容审核后改为 `approved`
+5. 执行 `build_data.py`
+6. 提交 Git 并部署
+
+不要把家长原文直接粘进公开推荐理由。
+
+## 7. 校验与回滚
+
+```powershell
+python scripts/build_data.py
+python -m json.tool data/books.json > $null
+```
+
+如果生成失败，脚本会指出数组索引和字段。修复后重跑。Git 提交是回滚点；不要直接在生产 hosts 上改文件。
