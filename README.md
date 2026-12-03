@@ -55,7 +55,8 @@ python -m http.server 8080 --bind 127.0.0.1
 │   └── raw/                # 原始页面与运行报告
 ├── scripts/
 │   ├── build_data.py       # 数据校验 + 生成 books.js
-│   └── collect.py          # 公开页面元数据采集
+│   ├── collect.py          # 公开页面元数据采集
+│   └── process_mediacrawler.py # MediaCrawler 结果解析与候选整理
 ├── docs/                   # 架构、内容、部署、交接文档
 └── .github/workflows/       # 数据校验工作流
 ```
@@ -74,7 +75,10 @@ python scripts/collect.py --offline-dir data/manual-pages
 
 # 检查 JSON 与 Python 语法
 python -m json.tool data/books.json > $null
-python -m py_compile scripts/build_data.py scripts/collect.py
+python -m py_compile scripts/build_data.py scripts/collect.py scripts/process_mediacrawler.py
+
+# 整理 MediaCrawler 原始结果
+python scripts/process_mediacrawler.py
 ```
 
 ## 文档入口
@@ -85,6 +89,7 @@ python -m py_compile scripts/build_data.py scripts/collect.py
 4. [技术架构与后续 App](docs/ARCHITECTURE.md)
 5. [免费部署指南](docs/DEPLOYMENT.md)
 6. [维护与交接清单](docs/HANDOFF.md)
+7. [首轮平台调研洞察](docs/RESEARCH_INSIGHTS.md)
 
 ## 当前边界
 

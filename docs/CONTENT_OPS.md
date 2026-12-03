@@ -141,3 +141,62 @@ python scripts/collect.py --offline-dir data/manual-pages
 - 不发布儿童照片、姓名、学校或账号信息
 - 家长推荐导出前提醒提交者删除个人信息
 - 书封版权归权利人；商业上线前核对使用条件，必要时改为自有插画或官方授权素材
+
+## 9. MediaCrawler 工作流
+
+### 9.1 安装与配置
+
+本项目使用 `D:\tools\MediaCrawler`，Python 环境为 `.venv`。默认 JSONL 存储，无需数据库。
+
+建议首批参数：
+
+- 每个平台 2–3 个关键词
+- 每个关键词 5–8 条内容
+- 每条正文 3–5 条一级评论
+- 不下载图片和视频
+- 并发保持 1
+- 使用可见浏览器完成扫码登录
+
+### 9.2 Windows 代理变量修复
+
+本机 `NO_PROXY` 含 `[::1]`，httpx 会误报 `Invalid port: ':1]'`。不要改系统全局变量，使用包装进程：
+
+```powershell
+$code="import os,runpy,sys; os.environ['NO_PROXY']='127.0.0.1,localhost'; os.environ['no_proxy']='127.0.0.1,localhost'; sys.argv=['main.py']+sys.argv[1:]; runpy.run_path('main.py',run_name='__main__')"
+& 'D:\tools\MediaCrawler\.venv\Scripts\python.exe' -c $code @args
+```
+
+### 9.3 原始数据目录
+
+```text
+data/raw/mediacrawler/
+├── xhs/xhs/jsonl/search_contents_YYYY-MM-DD.jsonl
+├── xhs/xhs/jsonl/search_comments_YYYY-MM-DD.jsonl
+├── bili/...
+└── tieba/...
+```
+
+`data/raw/` 默认不提交 Git，避免保存登录态、临时链接和大段平台原文。
+
+### 9.4 解析候选
+
+```powershell
+python scripts/process_mediacrawler.py
+```
+
+输出：
+
+- `data/review/mediacrawler_candidates.json`：去重候选、年龄线索、信号、来源
+- `data/review/mediacrawler_report.md`：人工审核用表格报告
+
+解析器只采用《书名号》明确标题，合并标点别名，过滤无正文且仅出现一次的评论碎片。所有候选都是 `needs_review`。
+
+### 9.5 登录状态
+
+- 小红书：2026-12-03 已扫码登录并完成首轮采集
+- B 站：登录态失效，扫码未完成，待补采
+- 贴吧：要求扫码登录，待补采
+- 抖音：尚未配置登录态，待补采
+
+登录失效时不要反复重启。先由 FL 完成扫码，再运行任务。
+
