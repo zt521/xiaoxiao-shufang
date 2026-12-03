@@ -29,5 +29,7 @@ jobs:
         run: python scripts/build_data.py
       - name: Check generated file is current
         run: git diff --exit-code -- data/books.js
+      - name: Run data regression tests
+        run: python -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Compile scripts
         run: python -m py_compile scripts/build_data.py scripts/collect.py scripts/process_mediacrawler.py scripts/tieba_login.py

@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Regression checks for data/books.json validation and bundle generation."""
+from __future__ import annotations
+
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("build_data_under_test", ROOT / "scripts" / "build_data.py")
+build_data = importlib.util.module_from_spec(SPEC)
+assert SPEC.loader is not None
+SPEC.loader.exec_module(build_data)
+
+
+class BuildDataTests(unittest.TestCase):
+    def test_isbn13_checksum(self) -> None:
+        self.assertTrue(build_data.valid_isbn13("9787533256739"))
+        self.assertTrue(build_data.valid_isbn13("9787543464582"))
+        self.assertFalse(build_data.valid_isbn13("9780763642641"))
+        self.assertTrue(build_data.valid_isbn13("9780805017908"))  # valid checksum, wrong book; excluded by data test
+        self.assertFalse(build_data.valid_isbn13("123456789012"))
+        self.assertFalse(build_data.valid_isbn13("978753325673x"))
+
+    def test_current_library_and_bundle(self) -> None:
+        data = json.loads((ROOT / "data" / "books.json").read_text(encoding="utf-8"))
+        books = data["books"]
+        self.assertGreaterEqual(len(books), 18)
+        ids = [book["id"] for book in books]
+        self.assertEqual(len(ids), len(set(ids)))
+        approved = [book for book in books if book["review_status"] == "approved"]
+        pending = {book["id"] for book in books if book["review_status"] == "pending"}
+        self.assertEqual(pending, {"baby-touch-peekaboo", "pat-the-bunny", "where-is-baby-bear", "who-is-hiding", "pu-pu-pu", "frog-and-toad"})
+        self.assertEqual(len(approved), 84)
+        cross_ids = {"hug", "guess-how-much-i-love-you", "the-very-hungry-caterpillar", "my-dad", "my-mum", "tales-from-oak-forest"}
+        self.assertTrue(cross_ids <= {book["id"] for book in approved})
+        oak = next(book for book in approved if book["id"] == "tales-from-oak-forest")
+        self.assertEqual(len(oak["volumes"]), 8)
+        self.assertEqual(oak["volumes"][5], "小兔子睡午觉")
+        self.assertTrue(all(not book["cover_url"] for book in books))
+        self.assertTrue(all(book["source_urls"] for book in approved))
+        self.assertTrue(all((book["age_min"], book["age_max"]) in build_data.AGE_BANDS for book in approved))
+        isbns = [book["isbn"] for book in books if book["isbn"]]
+        self.assertEqual(len(isbns), len(set(isbns)))
+        self.assertNotIn("9780763642641", isbns)
+        self.assertNotIn("9780805017908", isbns)
+        self.assertNotIn("9780399226908", isbns)
+        bundle = (ROOT / "data" / "books.js").read_text(encoding="utf-8")
+        prefix = "window.LITTLE_SHELF_BOOKS = "
+        self.assertTrue(bundle.startswith(prefix) and bundle.endswith(";\n"))
+        payload = json.loads(bundle[len(prefix):-2])
+        self.assertEqual(payload, approved)
+        self.assertEqual(len(payload), len(approved))
+
+    def test_rejects_bad_isbn_age_and_missing_source(self) -> None:
+        source = (ROOT / "data" / "books.json").read_text(encoding="utf-8")
+        base = next(book for book in json.loads(source)["books"] if book["review_status"] == "approved")
+        cases = []
+        bad = dict(base, isbn="9780763642641")
+        cases.append(bad)
+        bad = dict(base, age_min=0, age_max=2)
+        cases.append(bad)
+        bad = dict(base, source_urls=[])
+        cases.append(bad)
+        bad = dict(base, author=" Leading space")
+        cases.append(bad)
+        for index, book in enumerate(cases):
+            with self.subTest(case=index), tempfile.TemporaryDirectory() as directory:
+                case_root = Path(directory)
+                (case_root / "data").mkdir()
+                (case_root / "data" / "books.json").write_text(json.dumps({"schema_version": 1, "books": [book]}, ensure_ascii=False), encoding="utf-8")
+                old_paths = build_data.ROOT, build_data.SOURCE, build_data.TARGET
+                build_data.ROOT = case_root
+                build_data.SOURCE = case_root / "data" / "books.json"
+                build_data.TARGET = case_root / "data" / "books.js"
+                try:
+                    with self.assertRaises(SystemExit):
+                        build_data.main()
+                finally:
+                    build_data.ROOT, build_data.SOURCE, build_data.TARGET = old_paths
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -151,7 +151,8 @@
         <div class="detail-copy">
           <span class="age-badge" style="position:static;display:inline-block;box-shadow:none">${ageLabel(book)}</span>
           <h2 id="dialog-book-title">《${escapeHTML(book.title)}》</h2>
-          <p class="detail-author">${escapeHTML(book.author || "作者待核对")}${book.illustrator ? ` · 绘 ${escapeHTML(book.illustrator)}` : ""}</p>
+          <p class="detail-author">${escapeHTML(book.author || "作者待核对")}${book.illustrator ? ` · 绘 ${escapeHTML(book.illustrator)}` : ""}${book.translator ? ` · ${escapeHTML(book.translator)} 译` : ""}</p>
+          ${book.publisher || book.published_year || book.isbn || book.edition ? `<p class="detail-edition">${[book.publisher, book.published_year ? String(book.published_year) : "", book.isbn, book.edition].filter(Boolean).map(escapeHTML).join(" · ")}</p>` : ""}
           <div class="detail-tags">${(book.categories || []).map(item => `<span>${escapeHTML(item)}</span>`).join("")}${(book.tags || []).slice(0, 2).map(item => `<span>${escapeHTML(item)}</span>`).join("")}</div>
           <h3>为什么值得读</h3><p>${escapeHTML(book.why_read)}</p>
           <h3>这本书讲什么</h3><p>${escapeHTML(book.summary)}</p>

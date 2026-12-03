@@ -19,7 +19,7 @@
 | 模块 | 状态 | 说明 |
 |---|---|---|
 | 响应式网页版 | 已完成 | 桌面与手机布局均已验证 |
-| 公共书库 | 18 本 | 人工整理起始数据，待最终部署复核 |
+| 公共书库 | 84 本已发布 + 6 本待核 | A0/A1/A2 定版完成；90 条记录中 84 条 approved |
 | 年龄筛选 | 已完成 | 0–1、1–2、2–3、3–4、4–5、5–6 |
 | 主题筛选与搜索 | 已完成 | 支持书名、作者、简介、标签搜索 |
 | 随机选书 | 已完成 | 可从当前年龄范围随机抽一本 |
@@ -32,6 +32,7 @@
 | 四平台首轮采集 | 已完成 | 原始 192 正文 / 836 评论 |
 | 过滤后数据 | 已完成 | 180 正文 / 806 评论 |
 | 候选书目 | 162 个 | 全部 `needs_review`，未自动发布 |
+| 人工审核队列 | A0/A1/A2 已定版 | v4 工作簿已回填 A0 12 + A1 63 + A2 75 条；A3 待审 |
 | 免费部署 | 文档就绪 | Cloudflare Pages / GitHub Pages |
 | 小程序 | 未开发 | 仅架构规划 |
 | Android | 未开发 | 建议先 PWA / TWA |
@@ -265,6 +266,22 @@ python scripts/process_mediacrawler.py
 
 - `data/review/mediacrawler_candidates.json`
 - `data/review/mediacrawler_report.md`
+- `data/review/manual_review_2026-12-03_v4_public.xlsx`：公开仓库版主工作簿，已移除平台 Evidence 表
+- `data/review/manual_review_2026-12-03_v4.csv`：同结构导出
+- `data/review/manual_review_2026-12-03_v4.xlsx`：本地证据副本，含 Evidence 表，已被 `.gitignore` 排除
+- `data/review/manual_review_2026-12-03_v3/v2/v1.xlsx`：阶段版本，仅本地保留
+- `data/review/manual_review_2026-12-03.xlsx`：v1 原版，保留不覆盖
+- `data/review/manual_review_2026-12-03.md`：本批次审核说明与结论
+- `data/review/audit_cross_platform.md`：跨平台重复候选核查
+- `data/review/audit_priority_8.md`：HANDOFF 优先 8 本核查
+- `data/review/audit_existing_books.md`：现有 18 本书版本审查
+- `data/review/audit_risks.md`：全量风险、系列拆册与别名冲突筛查
+- `data/review/a0_finalization_2026-12-03.md`：A0 定版、修复台账与验证结果
+- `data/review/a1_finalization_2026-12-04.md`：A1 63 条审核、10 本入库与证据边界
+- `data/review/a1_series_picture.md`：A1 系列/套装核验
+- `data/review/a1_original_ai.md`：A1 原创/AI 自制核验
+- `data/review/a2_finalization_2026-12-04.md`：A2 75 条审核、58 本入库与版本边界
+- `data/review/a2_batch1.md` 至 `a2_batch5.md`：A2 五批逐条核验表
 
 解析器会：
 
@@ -300,6 +317,19 @@ python scripts/process_mediacrawler.py
 
 ## 11. 优先审核书目
 
+### 11.1 第一批：跨平台重复 6 条
+
+1. 《抱抱》（B站、抖音、小红书）
+2. 《猜猜我有多爱你》（抖音、贴吧）
+3. 《好饿的毛毛虫》（抖音、小红书）
+4. 《我爸爸》（B站、抖音）
+5. 《我妈妈》（B站、抖音）
+6. 《橡树林的故事》（B站、抖音）
+
+这 6 条优先核对是否同一作品、同一译本、同一版本；《橡树林的故事》为 8 本系列，不能当单册直接入库。
+
+### 11.2 HANDOFF 优先 8 本
+
 1. 《抱抱》
 2. 《猜猜我有多爱你》
 3. 《好饿的毛毛虫》
@@ -309,7 +339,13 @@ python scripts/process_mediacrawler.py
 7. 《蚂蚁和西瓜》
 8. 《田鼠阿佛》
 
-审核重点：
+### 11.3 现有书库匹配 6 条
+
+《好饿的毛毛虫》《猜猜我有多爱你》《小黑鱼》《田鼠阿佛》《蚂蚁和西瓜》《爷爷一定有办法》。
+
+这 6 条已修正或补全现有记录，没有新增重复。现有书库原来的 7 本英文混版与《棕色的熊》ISBN 错配已处理；具体中文版未确认或同名冲突的 6 条记录保持 `pending`，不进入公开数据包。详见 `data/review/a0_finalization_2026-12-03.md`。
+
+### 11.4 审核重点
 
 - 作者、译者、绘者
 - 出版社与版本
@@ -319,6 +355,8 @@ python scripts/process_mediacrawler.py
 - 封面授权
 - 是否存在明显负面体验
 - 是否为原创/AI/自制内容
+
+审核工作簿：`data/review/manual_review_2026-12-03_v4.xlsx`。`A0`、`A1`、`A2` 共 150 条已处理；A2 的 75 条中 58 条定版入库、1 条合并、2 条排除、14 条归档补证。下一步从 `A3` 开始；候选的 `source_urls` 是 B 层平台线索，不能直接当书目权威。
 
 ---
 
@@ -462,6 +500,10 @@ python scripts/build_data.py
 - [ ] 已理解 books.json 是唯一事实源
 - [ ] 已运行 build_data.py
 - [ ] 已理解候选书目不会自动发布
+- [x] 已打开审核工作簿并完成 `A0` 定版（v2）
+- [x] 已完成 `A1` 63 条审核（v3）：10 条入库、20 条排除、33 条归档补证
+- [x] 已完成 `A2` 75 条审核（v4）：58 条入库、1 条合并、2 条排除、14 条归档补证
+- [ ] 已从 `A3` 继续剩余常规候选审核
 - [ ] 已检查四个平台登录态
 - [ ] 已配置 Git 远程仓库
 - [ ] 已配置静态托管

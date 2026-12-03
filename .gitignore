@@ -9,3 +9,5 @@ data/raw/*
 !data/raw/.gitkeep
 data/manual-pages/*
 !data/manual-pages/.gitkeep
+data/review/manual_review_*.xlsx
+!data/review/manual_review_2026-12-03_v4_public.xlsx

@@ -91,7 +91,7 @@ python scripts/collect.py --offline-dir data/manual-pages
 
 - [ ] 书名、作者、绘者准确
 - [ ] 译本与出版社明确
-- [ ] ISBN 可用，或明确标注未知
+- [ ] ISBN-13 校验位通过，且该书号实际对应本书、本译本、本版次；未知留空
 - [ ] 不同版本没有误合并
 - [ ] 封面链接能打开，或允许使用标题占位
 - [ ] 已绝版 / 仅二手可得的书有明确说明
@@ -113,6 +113,7 @@ python scripts/collect.py --offline-dir data/manual-pages
 
 ### 发布
 
+- [ ] 具体版本未确认或作者/ISBN冲突的记录保持 `pending`，不进入公开数据包
 - [ ] `review_status` 改为 `approved`
 - [ ] 运行 `python scripts/build_data.py`
 - [ ] 本地页面检查年龄、搜索与详情
