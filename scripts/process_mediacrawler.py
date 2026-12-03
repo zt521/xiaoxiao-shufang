@@ -94,13 +94,13 @@ def main() -> None:
     comment_files = sorted(args.input.rglob("search_comments_*.jsonl"))
     contents = []
     for path in content_files:
-        platform = "dy" if "douyin" in str(path).lower() else "xhs" if "xhs" in str(path).lower() else "unknown"
+        platform = "dy" if "douyin" in str(path).lower() else "bili" if "bili" in str(path).lower() else "xhs" if "xhs" in str(path).lower() else "unknown"
         for row in load_jsonl(path):
             row["_platform"] = platform
             contents.append(row)
     comments = []
     for path in comment_files:
-        platform = "dy" if "douyin" in str(path).lower() else "xhs" if "xhs" in str(path).lower() else "unknown"
+        platform = "dy" if "douyin" in str(path).lower() else "bili" if "bili" in str(path).lower() else "xhs" if "xhs" in str(path).lower() else "unknown"
         for row in load_jsonl(path):
             row["_platform"] = platform
             comments.append(row)
@@ -132,8 +132,8 @@ def main() -> None:
             item["mention_count"] += 1
             item["note_count"] += 1
             item["platforms"].add(platform)
-            item["source_note_ids"].add(str(row.get("note_id") or row.get("aweme_id") or ""))
-            source_url = row.get("note_url") or row.get("aweme_url")
+            item["source_note_ids"].add(str(row.get("note_id") or row.get("aweme_id") or row.get("video_id") or ""))
+            source_url = row.get("note_url") or row.get("aweme_url") or row.get("video_url")
             if source_url:
                 item["source_urls"].add(source_url.split("?", 1)[0])
             item["age_hints"].update(extract_ages(text))

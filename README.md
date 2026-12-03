@@ -90,6 +90,7 @@ python scripts/process_mediacrawler.py
 5. [免费部署指南](docs/DEPLOYMENT.md)
 6. [维护与交接清单](docs/HANDOFF.md)
 7. [首轮平台调研洞察](docs/RESEARCH_INSIGHTS.md)
+8. [三平台采集总结](docs/PLATFORM_SUMMARY.md)
 
 ## 当前边界
 
