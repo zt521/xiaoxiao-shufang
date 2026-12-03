@@ -92,8 +92,18 @@ def main() -> None:
 
     content_files = sorted(args.input.rglob("search_contents_*.jsonl"))
     comment_files = sorted(args.input.rglob("search_comments_*.jsonl"))
-    contents = [row for path in content_files for row in load_jsonl(path)]
-    comments = [row for path in comment_files for row in load_jsonl(path)]
+    contents = []
+    for path in content_files:
+        platform = "dy" if "douyin" in str(path).lower() else "xhs" if "xhs" in str(path).lower() else "unknown"
+        for row in load_jsonl(path):
+            row["_platform"] = platform
+            contents.append(row)
+    comments = []
+    for path in comment_files:
+        platform = "dy" if "douyin" in str(path).lower() else "xhs" if "xhs" in str(path).lower() else "unknown"
+        for row in load_jsonl(path):
+            row["_platform"] = platform
+            comments.append(row)
     if not contents:
         raise SystemExit(f"No MediaCrawler content JSONL found under {args.input}")
 
@@ -115,16 +125,17 @@ def main() -> None:
 
     for row in contents:
         text = f"{row.get('title', '')}\n{row.get('desc', '')}"
-        platform = "xhs" if "xiaohongshu.com" in row.get("note_url", "") else "unknown"
+        platform = row.get("_platform", "unknown")
         keyword = row.get("source_keyword", "")
         for title in extract_titles(text):
             item = candidates[title]
             item["mention_count"] += 1
             item["note_count"] += 1
             item["platforms"].add(platform)
-            item["source_note_ids"].add(row.get("note_id", ""))
-            if row.get("note_url"):
-                item["source_urls"].add(row["note_url"].split("?", 1)[0])
+            item["source_note_ids"].add(str(row.get("note_id") or row.get("aweme_id") or ""))
+            source_url = row.get("note_url") or row.get("aweme_url")
+            if source_url:
+                item["source_urls"].add(source_url.split("?", 1)[0])
             item["age_hints"].update(extract_ages(text))
             item["keywords"].add(keyword)
             for signal, pattern in SIGNAL_RULES.items():
@@ -139,7 +150,7 @@ def main() -> None:
             item = candidates[title]
             item["mention_count"] += 1
             item["comment_count"] += 1
-            item["platforms"].add("xhs")
+            item["platforms"].add(row.get("_platform", "unknown"))
             item["age_hints"].update(extract_ages(text))
             for signal, pattern in SIGNAL_RULES.items():
                 if pattern.search(text):
@@ -176,22 +187,28 @@ def main() -> None:
     args.output.write_text(json.dumps({"schema_version": 1, "content_records": len(contents), "comment_records": len(comments), "candidates": output_rows}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     matched = sum(bool(row["existing_book_id"]) for row in output_rows)
+    content_platforms = defaultdict(int)
+    comment_platforms = defaultdict(int)
+    for row in contents:
+        content_platforms[row.get("_platform", "unknown")] += 1
+    for row in comments:
+        comment_platforms[row.get("_platform", "unknown")] += 1
     lines = [
         "# MediaCrawler 采集整理报告",
         "",
-        f"- 正文记录：{len(contents)}",
-        f"- 评论记录：{len(comments)}",
+        f"- 正文记录：{len(contents)}（{'、'.join(f'{key}: {value}' for key, value in sorted(content_platforms.items()))}）",
+        f"- 评论记录：{len(comments)}（{'、'.join(f'{key}: {value}' for key, value in sorted(comment_platforms.items()))}）",
         f"- 候选书名：{len(output_rows)}",
         f"- 已匹配现有书库：{matched}",
         f"- 待人工审核：{len(output_rows)}",
         "",
         "## 候选书目",
         "",
-        "| 书名 | 正文提及 | 评论提及 | 年龄线索 | 信号 | 现有书库 |",
-        "|---|---:|---:|---|---|---|",
+        "| 书名 | 正文提及 | 评论提及 | 平台 | 年龄线索 | 信号 | 现有书库 |",
+        "|---|---:|---:|---|---|---|---|",
     ]
     for row in output_rows:
-        lines.append(f"| {row['title']} | {row['note_count']} | {row['comment_count']} | {', '.join(row['age_hints']) or '待核对'} | {', '.join(row['signals']) or '无'} | {row['existing_book_id'] or '新候选'} |")
+        lines.append(f"| {row['title']} | {row['note_count']} | {row['comment_count']} | {', '.join(row['platforms'])} | {', '.join(row['age_hints']) or '待核对'} | {', '.join(row['signals']) or '无'} | {row['existing_book_id'] or '新候选'} |")
     lines.extend([
         "",
         "## 处理规则",
