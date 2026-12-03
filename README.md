@@ -56,7 +56,8 @@ python -m http.server 8080 --bind 127.0.0.1
 ├── scripts/
 │   ├── build_data.py       # 数据校验 + 生成 books.js
 │   ├── collect.py          # 公开页面元数据采集
-│   └── process_mediacrawler.py # MediaCrawler 结果解析与候选整理
+│   ├── process_mediacrawler.py # MediaCrawler 结果解析与候选整理
+│   └── tieba_login.py         # 贴吧系统 Chrome 人工验证与登录
 ├── docs/                   # 架构、内容、部署、交接文档
 └── .github/workflows/       # 数据校验工作流
 ```
@@ -90,7 +91,7 @@ python scripts/process_mediacrawler.py
 5. [免费部署指南](docs/DEPLOYMENT.md)
 6. [维护与交接清单](docs/HANDOFF.md)
 7. [首轮平台调研洞察](docs/RESEARCH_INSIGHTS.md)
-8. [三平台采集总结](docs/PLATFORM_SUMMARY.md)
+8. [四平台采集总结](docs/PLATFORM_SUMMARY.md)
 
 ## 当前边界
 

@@ -30,4 +30,4 @@ jobs:
       - name: Check generated file is current
         run: git diff --exit-code -- data/books.js
       - name: Compile scripts
-        run: python -m py_compile scripts/build_data.py scripts/collect.py scripts/process_mediacrawler.py
+        run: python -m py_compile scripts/build_data.py scripts/collect.py scripts/process_mediacrawler.py scripts/tieba_login.py

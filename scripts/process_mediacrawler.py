@@ -23,7 +23,7 @@ AGE_PATTERNS = [
     re.compile(r"(\d{1,2})\s*岁(?:\d{1,2}\s*个月)?以内"),
     re.compile(r"(\d{1,2})\s*岁(?:以上|以后|之后)"),
 ]
-STOP_TITLES = {"绘本", "绘本故事", "儿童绘本", "幼儿绘本", "电子版", "完整版", "故事", "书单"}
+STOP_TITLES = {"绘本", "绘本故事", "儿童绘本", "幼儿绘本", "电子版", "完整版", "故事", "书单", "丁丁历险记", "三国演义", "上下五千年", "圣斗士星矢", "西游记", "红岩", "灌篮高手", "蓝精灵"}
 SIGNAL_RULES = {
     "reread": re.compile(r"反复|翻烂|复读|百读不厌|再看一次|每天都要看|爱不释手|会背"),
     "child_feedback": re.compile(r"孩子|娃|宝宝|小朋友|宝贝"),
@@ -38,7 +38,7 @@ SIGNAL_RULES = {
 
 def normalize_title(title: str) -> str:
     title = re.sub(r"[\s《》「」【】，,。.!！?？、：:|｜\-—~～]", "", title)
-    title = re.sub(r"(?:绘本|故事|全集|套装|全册|系列)$", "", title)
+    title = re.sub(r"(?:绘本|全集|套装|全册|系列)$", "", title)
     return title.strip("：:|｜，。！？、,.!?")
 
 
@@ -73,6 +73,13 @@ def snippet(text: str, title: str, limit: int = 150) -> str:
     return compact[start:end]
 
 
+def is_relevant_tieba(row: dict) -> bool:
+    text = f"{row.get('title', '')}\n{row.get('desc', '')}\n{row.get('tieba_name', '')}"
+    if re.search(r"绘画|画师|插画课|报课|吧刊|迈克尔|杰克逊|漫剧|真人剧|密卷|试卷|考试|五年级|四年级|三年级|网盘|云盘|电子版.{0,8}下载|PDF|加盟|招商|动画资源|免费分享", text, re.I):
+        return False
+    return bool(re.search(r"绘本|童书|幼儿|宝宝|孩子|亲子|阅读|故事|适读|书单", text))
+
+
 def load_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         return []
@@ -92,19 +99,22 @@ def main() -> None:
 
     content_files = sorted(args.input.rglob("search_contents_*.jsonl"))
     comment_files = sorted(args.input.rglob("search_comments_*.jsonl"))
-    contents = []
+    raw_contents = []
     for path in content_files:
-        platform = "dy" if "douyin" in str(path).lower() else "bili" if "bili" in str(path).lower() else "xhs" if "xhs" in str(path).lower() else "unknown"
+        platform = "dy" if "douyin" in str(path).lower() else "bili" if "bili" in str(path).lower() else "tieba" if "tieba" in str(path).lower() else "xhs" if "xhs" in str(path).lower() else "unknown"
         for row in load_jsonl(path):
             row["_platform"] = platform
-            contents.append(row)
-    comments = []
+            raw_contents.append(row)
+    raw_comments = []
     for path in comment_files:
-        platform = "dy" if "douyin" in str(path).lower() else "bili" if "bili" in str(path).lower() else "xhs" if "xhs" in str(path).lower() else "unknown"
+        platform = "dy" if "douyin" in str(path).lower() else "bili" if "bili" in str(path).lower() else "tieba" if "tieba" in str(path).lower() else "xhs" if "xhs" in str(path).lower() else "unknown"
         for row in load_jsonl(path):
             row["_platform"] = platform
-            comments.append(row)
-    if not contents:
+            raw_comments.append(row)
+    contents = [row for row in raw_contents if row.get("_platform") != "tieba" or is_relevant_tieba(row)]
+    relevant_tieba_ids = {str(row.get("note_id") or "") for row in contents if row.get("_platform") == "tieba"}
+    comments = [row for row in raw_comments if row.get("_platform") != "tieba" or str(row.get("note_id") or "") in relevant_tieba_ids]
+    if not raw_contents:
         raise SystemExit(f"No MediaCrawler content JSONL found under {args.input}")
 
     existing = json.loads((ROOT / "data" / "books.json").read_text(encoding="utf-8"))["books"]
@@ -184,7 +194,7 @@ def main() -> None:
         })
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps({"schema_version": 1, "content_records": len(contents), "comment_records": len(comments), "candidates": output_rows}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps({"schema_version": 1, "raw_content_records": len(raw_contents), "raw_comment_records": len(raw_comments), "content_records": len(contents), "comment_records": len(comments), "candidates": output_rows}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     matched = sum(bool(row["existing_book_id"]) for row in output_rows)
     content_platforms = defaultdict(int)
@@ -196,8 +206,8 @@ def main() -> None:
     lines = [
         "# MediaCrawler 采集整理报告",
         "",
-        f"- 正文记录：{len(contents)}（{'、'.join(f'{key}: {value}' for key, value in sorted(content_platforms.items()))}）",
-        f"- 评论记录：{len(comments)}（{'、'.join(f'{key}: {value}' for key, value in sorted(comment_platforms.items()))}）",
+        f"- 原始正文：{len(raw_contents)}；过滤后正文：{len(contents)}（{'、'.join(f'{key}: {value}' for key, value in sorted(content_platforms.items()))}）",
+        f"- 原始评论：{len(raw_comments)}；过滤后评论：{len(comments)}（{'、'.join(f'{key}: {value}' for key, value in sorted(comment_platforms.items()))}）",
         f"- 候选书名：{len(output_rows)}",
         f"- 已匹配现有书库：{matched}",
         f"- 待人工审核：{len(output_rows)}",
