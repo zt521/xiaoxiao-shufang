@@ -89,6 +89,39 @@ class BuildDataTests(unittest.TestCase):
         self.assertIn("美术馆", all_by_id["a2-4265920"]["summary"])
         self.assertIn("又哭又笑", all_by_id["a2-27000118"]["why_read"])
         self.assertTrue(all_by_id["a2-10809718"]["source_urls"][0].startswith("https://www.sanmin.com.tw/"))
+        # Group-4 external audit: 20 summaries re-anchored to the same-ISBN page text,
+        # three single-source binding claims dropped, one same-ISBN reissue recorded.
+        self.assertIn("健忘", all_by_id["a2-35726015"]["summary"])
+        self.assertNotIn("小时候", all_by_id["a2-35726015"]["summary"])
+        self.assertIn("巧克力布丁", all_by_id["a2-2340081"]["summary"])
+        self.assertIn("小老虎", all_by_id["a2-30206661"]["summary"])
+        self.assertIn("小裤衩", all_by_id["a2-30206661"]["why_read"])
+        self.assertIn("沙丘", all_by_id["a2-3211056"]["summary"])
+        self.assertIn("无齿翼龙", all_by_id["a2-34840225"]["summary"])
+        self.assertIn("大灰狼镇", all_by_id["a2-25962540"]["summary"])
+        self.assertIn("拖拉机一路开向镇上", all_by_id["a2-27125527"]["summary"])
+        self.assertEqual(all_by_id["a2-3210727"]["edition"], "2008-09；新经典文库·福音馆杰出绘本选；单册")
+        self.assertEqual(all_by_id["a2-3211056"]["edition"], "2008-09；新经典文库·福音馆杰出绘本选；单册")
+        self.assertEqual(all_by_id["a2-34840225"]["edition"], "2019-09；宫西达也恐龙系列第二季；单册")
+        self.assertEqual(all_by_id["a2-2193721"]["edition"], "2018-11 精装；蒲公英童书馆；48页；单册")
+        self.assertEqual(all_by_id["a2-1959287"]["edition"], "2007 精装；单册")
+        self.assertEqual(all_by_id["a2-21340176"]["edition"], "2013 精装；启发精选世界优秀畅销绘本；单册")
+        self.assertEqual(all_by_id["a2-26666261"]["edition"], "2016 精装；青豆书坊；31页；单册")
+        self.assertEqual(all_by_id["a2-25835053"]["edition"], "2014 精装；林明子经典绘本；31页；单册")
+        self.assertEqual(all_by_id["a2-30206661"]["edition"], "2017 精装；小贝壳绘本馆；25页；单册")
+        self.assertEqual(all_by_id["a2-2340081"]["edition"], "2007-11 精装；启发精选国际大师名作绘本；26页；单册")
+        self.assertEqual(all_by_id["a2-26933643"]["edition"], "2016-11 精装；启发精选华语原创优秀绘本；单册")
+        for group4_id in (
+            "a2-3210727", "a2-35599609", "a2-30156169", "a2-26678937", "a2-30206661",
+            "a2-2340081", "a2-1959287", "a2-34840225", "a2-26933643", "a2-21340176",
+            "a2-35726015", "a2-6127333", "a2-26666261", "a2-26933649", "a2-36328334",
+            "a2-25962540", "a2-25835053", "a2-35283087", "a2-3211056", "a2-2193721",
+            "a2-27125527", "a3-ol27120705m",
+        ):
+            book = all_by_id[group4_id]
+            for field in ("edition", "summary", "why_read", "reading_tip"):
+                self.assertNotIn("待核", book[field])
+                self.assertNotIn("两说", book[field])
         a3 = next(book for book in approved if book["id"] == "a3-ol27120705m")
         self.assertEqual(a3["isbn"], "9787543464612")
         self.assertEqual(a3["published_year"], 2007)

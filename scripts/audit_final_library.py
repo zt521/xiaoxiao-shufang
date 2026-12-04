@@ -1,6 +1,6 @@
 """Exhaustive local integrity checks; not an external bibliographic re-certification.
 
-Reads the current v9 workbook, keeps v8 as the previous snapshot, and never claims a
+Reads the current v10 workbook, keeps v9 as the previous snapshot, and never claims a
 per-book page-by-page reading that did not happen.
 """
 import collections
@@ -13,10 +13,10 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "data" / "review"
-CURRENT = R / "manual_review_2026-12-03_v9.xlsx"
-PREVIOUS = R / "manual_review_2026-12-03_v8.xlsx"
-PUBLIC = R / "manual_review_2026-12-03_v9_public.xlsx"
-CURRENT_CSV = R / "manual_review_2026-12-03_v9.csv"
+CURRENT = R / "manual_review_2026-12-03_v10.xlsx"
+PREVIOUS = R / "manual_review_2026-12-03_v9.xlsx"
+PUBLIC = R / "manual_review_2026-12-03_v10_public.xlsx"
+CURRENT_CSV = R / "manual_review_2026-12-03_v10.csv"
 REOPENED = {
     "a3-farm-sounds",
     "a3-i-like-myself",

@@ -19,8 +19,8 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "review" / "mediacrawler_candidates.json"
-OUT_XLSX = ROOT / "data" / "review" / "manual_review_2026-12-03_v9.xlsx"
-OUT_CSV = ROOT / "data" / "review" / "manual_review_2026-12-03_v9.csv"
+OUT_XLSX = ROOT / "data" / "review" / "manual_review_2026-12-03_v10.xlsx"
+OUT_CSV = ROOT / "data" / "review" / "manual_review_2026-12-03_v10.csv"
 TODAY = "2026-12-04"
 
 PRIORITY_8 = {
@@ -517,7 +517,7 @@ def main() -> None:
     guide = workbook.active
     guide.title = "使用说明"
     guide_rows = [
-        ["小小书架 · 162 候选人工审核工作簿", "v9：第3组外部书目复验修正后；v1–v8保留"],
+        ["小小书架 · 162 候选人工审核工作簿", "v10：第4组外部书目复验修正后；v1–v9保留"],
         ["生成日期", datetime.now().astimezone().isoformat(timespec="seconds")],
         ["数据来源", "data/review/mediacrawler_candidates.json"],
         ["候选总数", len(candidates)],
