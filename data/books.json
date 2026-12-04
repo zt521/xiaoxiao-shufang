@@ -3611,9 +3611,10 @@
         "https://www.penguinrandomhouse.com/books/286812/my-lucky-day-by-keiko-kasza-illustrated-by-keiko-kasza/",
         "https://www.xiaohongshu.com/explore/6948f4bf000000000d038946",
         "https://www.xiaohongshu.com/explore/67b5b993000000000603dfc2",
-        "https://www.douyin.com/video/7702714109352490138"
+        "https://www.douyin.com/video/7702714109352490138",
+        "https://www.bilibili.com/video/av117626286185438"
       ],
-      "notes": "新华和采风支持所选2016商品的ISBN、文图译者、出版社和精装单册。新华原字段为‘出次2’，尚无版权页规范版次，edition_number留空，不宣称2016二版；其‘首版时间2016’不当中文译本或作品首次出版年。三民同ISBN2023二版为另商品日期，不反推2016印次。中文页确认狐狸小猪反转，洗澡吃饱按摩细节参考原作出版社，未亲见2016逐字译文。4–5岁及分钟数为编辑建议；封面占位。 2026-12-04 内容复核：摘要依据小红书两条 + 抖音一条用户讲解（三条互证，链接见 source_urls），非版权页或出版社简介；「误敲门」「小甜饼」「狐狸累昏」三个细节均有两条以上支持。",
+      "notes": "新华和采风支持所选2016商品的ISBN、文图译者、出版社和精装单册。新华原字段为‘出次2’，尚无版权页规范版次，edition_number留空，不宣称2016二版；其‘首版时间2016’不当中文译本或作品首次出版年。三民同ISBN2023二版为另商品日期，不反推2016印次。中文页确认狐狸小猪反转，洗澡吃饱按摩细节参考原作出版社，未亲见2016逐字译文。4–5岁及分钟数为编辑建议；封面占位。 2026-12-04 内容复核：摘要依据小红书两条 + 抖音一条 + B 站一条用户讲解（四条互证，链接见 source_urls），非版权页或出版社简介；「误敲门」「小甜饼」「狐狸累昏」三个细节均有两条以上支持。",
       "cover_url": "",
       "review_status": "approved",
       "featured": false,
