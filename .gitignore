@@ -11,3 +11,12 @@ data/manual-pages/*
 !data/manual-pages/.gitkeep
 data/review/manual_review_*.xlsx
 !data/review/manual_review_2026-12-03_v4_public.xlsx
+
+# Local source snapshots and raw text are not public deliverables.
+data/review/a3_evidence/
+data/review/a3_group1_evidence/
+data/review/final_evidence/
+!data/review/manual_review_2026-12-03_v5_public.xlsx
+
+# Group research JSON contains full source records; local evidence only.
+data/review/a3_research_group1.json

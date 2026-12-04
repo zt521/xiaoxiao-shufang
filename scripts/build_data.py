@@ -13,7 +13,7 @@ DEFAULT_TARGET = TARGET
 REQUIRED = {
     "id", "title", "author", "age_min", "age_max", "categories", "tags",
     "summary", "why_read", "reading_tip", "minutes", "difficulty", "cover_url",
-    "isbn", "source_type", "source_urls", "review_status", "featured", "added_at",
+    "isbn", "publisher", "published_year", "source_type", "source_urls", "review_status", "featured", "added_at",
 }
 AGE_BANDS = {(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6)}
 
@@ -43,9 +43,21 @@ def main() -> None:
     seen_titles: dict[tuple[str, str], str] = {}
     for index, book in enumerate(books):
         where = f"books[{index}]"
+        if not isinstance(book, dict):
+            fail(f"{where}: must be an object")
         missing = REQUIRED - book.keys()
         if missing:
             fail(f"{where} missing fields: {', '.join(sorted(missing))}")
+        if not isinstance(book["id"], str) or not book["id"] or book["id"] != book["id"].strip():
+            fail(f"{where}: id must be a non-empty trimmed string")
+        if book["review_status"] not in ("approved", "pending", "rejected", "archived"):
+            fail(f"{where}: unknown review_status")
+        if not isinstance(book["isbn"], str):
+            fail(f"{where}: isbn must be a string")
+        if not isinstance(book["featured"], bool):
+            fail(f"{where}: featured must be a boolean")
+        if not isinstance(book["cover_url"], str):
+            fail(f"{where}: cover_url must be a string")
         if book["id"] in seen_ids:
             fail(f"{where}: duplicate id (all statuses): {book['id']}")
         seen_ids.add(book["id"])
@@ -62,6 +74,11 @@ def main() -> None:
         for field in ("categories", "tags", "source_urls"):
             if not isinstance(book[field], list) or not all(isinstance(item, str) for item in book[field]):
                 fail(f"{where}: {field} must be a string list")
+        for url in book["source_urls"]:
+            from urllib.parse import urlsplit
+            parts = urlsplit(url)
+            if url != url.strip() or parts.scheme not in ("http", "https") or not parts.netloc:
+                fail(f"{where}: source_urls must contain absolute HTTP(S) URLs")
         if book["review_status"] != "approved":
             continue
         if not isinstance(book["age_min"], int) or isinstance(book["age_min"], bool) or not isinstance(book["age_max"], int) or isinstance(book["age_max"], bool):

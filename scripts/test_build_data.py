@@ -33,7 +33,13 @@ class BuildDataTests(unittest.TestCase):
         approved = [book for book in books if book["review_status"] == "approved"]
         pending = {book["id"] for book in books if book["review_status"] == "pending"}
         self.assertEqual(pending, {"baby-touch-peekaboo", "pat-the-bunny", "where-is-baby-bear", "who-is-hiding", "pu-pu-pu", "frog-and-toad"})
-        self.assertEqual(len(approved), 84)
+        self.assertEqual(len(approved), 85)
+        a3 = next(book for book in approved if book["id"] == "a3-ol27120705m")
+        self.assertEqual(a3["isbn"], "9787543464612")
+        self.assertEqual(a3["published_year"], 2007)
+        self.assertEqual(a3["translator"], "方素珍")
+        self.assertTrue(all("9780805017908" not in u for book in books for u in book["source_urls"]))
+        self.assertEqual(next(b for b in books if b["id"] == "beng-beng-beng")["original_title"], "")
         cross_ids = {"hug", "guess-how-much-i-love-you", "the-very-hungry-caterpillar", "my-dad", "my-mum", "tales-from-oak-forest"}
         self.assertTrue(cross_ids <= {book["id"] for book in approved})
         oak = next(book for book in approved if book["id"] == "tales-from-oak-forest")
@@ -66,6 +72,16 @@ class BuildDataTests(unittest.TestCase):
         cases.append(bad)
         bad = dict(base, author=" Leading space")
         cases.append(bad)
+        cases.extend([
+            dict(base, review_status="aproved"),
+            dict(base, isbn=9787533256739),
+            dict(base, id=""),
+            dict(base, source_urls=["not-a-url"]),
+            dict(base, featured=1),
+        ])
+        missing_year = dict(base)
+        del missing_year["published_year"]
+        cases.append(missing_year)
         for index, book in enumerate(cases):
             with self.subTest(case=index), tempfile.TemporaryDirectory() as directory:
                 case_root = Path(directory)

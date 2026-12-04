@@ -44,8 +44,8 @@ python scripts/build_data.py
 | `cover_url` | string | 是 | 封面 URL，未知时可为空 |
 | `isbn` | string | 是 | 13 位 ISBN，未知时为空字符串 |
 | `publisher` | string | 否 | 出版社 |
-| `published_year` | integer | 否 | 出版年，未知写 0 |
-| `source_type` | string | 是 | `editorial_seed` 或 `cross_platform_review` |
+| `published_year` | integer | 是 | 出版年，未知写 0 |
+| `source_type` | string | 是 | `editorial_seed`、`cross_platform_review`、`a1_review`、`a2_review`、`a3_review`等已审核来源 |
 | `source_urls` | string[] | 是 | 书目核对来源；approved 至少一条 |
 | `edition` | string | 否 | 版次、装帧、丛书或套装册数 |
 | `volumes` | string[] | 否 | 仅套书使用，按阅读顺序列出分册 |
@@ -107,6 +107,8 @@ python scripts/build_data.py
 不要把家长原文直接粘进公开推荐理由。
 
 ## 7. 校验与回滚
+
+最终台账联动复核可运行 `python scripts/audit_final_library.py`；它校验162条决策关联及公开数据，不代替外部书目核查。
 
 ```powershell
 python scripts/build_data.py

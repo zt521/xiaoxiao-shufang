@@ -1,7 +1,7 @@
 # 小小书架 · 项目交接文档
 
-> 交接日期：2026-12-03
-> 项目阶段：网页版首版完成，四平台首轮调研完成，候选书目待人工审核
+> 交接日期：2026-12-04
+> 项目阶段：网页版首版完成，A0–A3全部候选形成决策，全库本地最终复核完成；归档项和6条pending待补具体版证据
 > 文档目标：让新的维护者不依赖原开发者，也能启动、更新、采集、审核、部署和回滚项目
 
 ---
@@ -19,7 +19,7 @@
 | 模块 | 状态 | 说明 |
 |---|---|---|
 | 响应式网页版 | 已完成 | 桌面与手机布局均已验证 |
-| 公共书库 | 84 本已发布 + 6 本待核 | A0/A1/A2 定版完成；90 条记录中 84 条 approved |
+| 公共书库 | 85 本已发布 + 6 本待核 | A0–A3定版完成；91条记录中85条approved；全库本地一致性复核通过 |
 | 年龄筛选 | 已完成 | 0–1、1–2、2–3、3–4、4–5、5–6 |
 | 主题筛选与搜索 | 已完成 | 支持书名、作者、简介、标签搜索 |
 | 随机选书 | 已完成 | 可从当前年龄范围随机抽一本 |
@@ -31,8 +31,8 @@
 | MediaCrawler 解析 | 已完成 | 支持小红书、抖音、B 站、贴吧 |
 | 四平台首轮采集 | 已完成 | 原始 192 正文 / 836 评论 |
 | 过滤后数据 | 已完成 | 180 正文 / 806 评论 |
-| 候选书目 | 162 个 | 全部 `needs_review`，未自动发布 |
-| 人工审核队列 | A0/A1/A2 已定版 | v4 工作簿已回填 A0 12 + A1 63 + A2 75 条；A3 待审 |
+| 候选书目 | 162 个 | 原始采集状态保持历史needs_review；最终决策为73通过、7合并、22排除、60补证归档 |
+| 人工审核队列 | A0–A3全部决策 | v5工作簿已回填A0 12 + A1 63 + A2 75 + A3 12；无待审核 |
 | 免费部署 | 文档就绪 | Cloudflare Pages / GitHub Pages |
 | 小程序 | 未开发 | 仅架构规划 |
 | Android | 未开发 | 建议先 PWA / TWA |
@@ -266,9 +266,9 @@ python scripts/process_mediacrawler.py
 
 - `data/review/mediacrawler_candidates.json`
 - `data/review/mediacrawler_report.md`
-- `data/review/manual_review_2026-12-03_v4_public.xlsx`：公开仓库版主工作簿，已移除平台 Evidence 表
-- `data/review/manual_review_2026-12-03_v4.csv`：同结构导出
-- `data/review/manual_review_2026-12-03_v4.xlsx`：本地证据副本，含 Evidence 表，已被 `.gitignore` 排除
+- `data/review/manual_review_2026-12-03_v5_public.xlsx`：公开仓库版主工作簿，已移除平台 Evidence 表
+- `data/review/manual_review_2026-12-03_v5.csv`：同结构导出
+- `data/review/manual_review_2026-12-03_v5.xlsx`：本地证据副本，含 Evidence 表，已被 `.gitignore` 排除
 - `data/review/manual_review_2026-12-03_v3/v2/v1.xlsx`：阶段版本，仅本地保留
 - `data/review/manual_review_2026-12-03.xlsx`：v1 原版，保留不覆盖
 - `data/review/manual_review_2026-12-03.md`：本批次审核说明与结论
@@ -356,7 +356,7 @@ python scripts/process_mediacrawler.py
 - 是否存在明显负面体验
 - 是否为原创/AI/自制内容
 
-审核工作簿：`data/review/manual_review_2026-12-03_v4.xlsx`。`A0`、`A1`、`A2` 共 150 条已处理；A2 的 75 条中 58 条定版入库、1 条合并、2 条排除、14 条归档补证。下一步从 `A3` 开始；候选的 `source_urls` 是 B 层平台线索，不能直接当书目权威。
+审核工作簿：`data/review/manual_review_2026-12-03_v5.xlsx`。`A0`–`A3` 共162条已形成决策；A3的12条中1条定版入库、11条补证归档。下一步只针对归档和pending补证；候选的 `source_urls` 是 B 层平台线索，不能直接当书目权威。
 
 ---
 
@@ -502,7 +502,9 @@ python scripts/build_data.py
 - [ ] 已理解候选书目不会自动发布
 - [x] 已打开审核工作簿并完成 `A0` 定版（v2）
 - [x] 已完成 `A1` 63 条审核（v3）：10 条入库、20 条排除、33 条归档补证
-- [x] 已完成 `A2` 75 条审核（v4）：58 条入库、1 条合并、2 条排除、14 条归档补证
+- [x] 已完成 `A2` 75 条审核（历史v4）：58 条入库、1 条合并、2 条排除、14 条归档补证
+- [x] 已完成 `A3` 12条审核（v5）：1条入库、11条补证归档
+- [x] 全库91条本地最终复核通过；修正13条记录；85条公开数据与台账一致；外部逐本重验边界见最终报告
 - [ ] 已从 `A3` 继续剩余常规候选审核
 - [ ] 已检查四个平台登录态
 - [ ] 已配置 Git 远程仓库

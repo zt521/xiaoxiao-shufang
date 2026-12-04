@@ -19,8 +19,8 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "review" / "mediacrawler_candidates.json"
-OUT_XLSX = ROOT / "data" / "review" / "manual_review_2026-12-03_v4.xlsx"
-OUT_CSV = ROOT / "data" / "review" / "manual_review_2026-12-03_v4.csv"
+OUT_XLSX = ROOT / "data" / "review" / "manual_review_2026-12-03_v5.xlsx"
+OUT_CSV = ROOT / "data" / "review" / "manual_review_2026-12-03_v5.csv"
 TODAY = "2026-12-04"
 
 PRIORITY_8 = {
@@ -314,8 +314,8 @@ A1_ADD = {
     "一起玩": ("play-together", "明天出版社 2018-02", "9787533288525", "信谊编辑部", "编辑建议1–2岁", "B：豆瓣", "A1单册；OL未命中该ISBN。"),
     "爱画画的小狗": ("dog-loves-drawing", "宁波出版社 2015-05", "9787552620603", "杨玲玲、彭懿", "编辑建议3–4岁", "B：豆瓣", "A1单册。"),
     "谁哭了": ("who-is-crying", "连环画出版社 2010-03", "9787505611016", "", "编辑建议0–1岁", "B：豆瓣", "正式题名《谁哭了？》；蒲蒲兰为品牌，不冒充个人译者。"),
-    "小猫头鹰奥奇": ("owl-archie", "未来出版社 2011-09", "9787541743122", "荣信文化", "编辑建议0–1岁", "B：豆瓣+OL", "触摸书单册。"),
-    "小兔比利": ("billy-bunny", "未来出版社 2011-09", "9787541743115", "荣信文化", "编辑建议0–1岁", "B：豆瓣+OL", "中英双语触摸书单册。"),
+    "小猫头鹰奥奇": ("owl-archie", "未来出版社 2011-09", "9787541743122", "", "编辑建议0–1岁", "B：豆瓣+OL", "触摸书单册。"),
+    "小兔比利": ("billy-bunny", "未来出版社 2011-09", "9787541743115", "", "编辑建议0–1岁", "B：豆瓣+OL", "中英双语触摸书单册。"),
     "天空100层的房子": ("sky-house", "北京科学技术出版社 2018-07", "9787530496374", "肖潇", "编辑建议4–5岁", "B：豆瓣", "100层的房子系列第4册；只入单册。"),
     "折耳兔奇奇": ("folded-ear-rabbit", "陕西人民出版社 2016-04", "9787224116564", "杨玲玲、彭懿", "编辑建议2–3岁", "B：豆瓣", "暖绘本·奇奇好棒单册。"),
     "小熊总有好办法": ("bear-good-idea", "北京联合出版公司 2015-05", "9787550247970", "阿甲", "编辑建议2–3岁", "B：豆瓣", "单册；系列其他册不并入。"),
@@ -389,9 +389,15 @@ A2_DECISIONS_PATH = ROOT / "data" / "review" / "a2_decisions.json"
 A2_DECISIONS = json.loads(A2_DECISIONS_PATH.read_text(encoding="utf-8")) if A2_DECISIONS_PATH.exists() else{ }
 
 
+A3_DECISIONS_PATH = ROOT / "data" / "review" / "a3_decisions.json"
+A3_DECISIONS = json.loads(A3_DECISIONS_PATH.read_text(encoding="utf-8")) if A3_DECISIONS_PATH.exists() else {}
+
+
 def decision_for(candidate: dict) -> tuple[str, ...]:
     if candidate["candidate_id"] in A0_DECISIONS:
         return A0_DECISIONS[candidate["candidate_id"]]
+    if candidate["candidate_id"] in A3_DECISIONS:
+        return tuple(A3_DECISIONS[candidate["candidate_id"]])
     if candidate["candidate_id"] in A2_DECISIONS:
         return tuple(A2_DECISIONS[candidate["candidate_id"]])
     title = candidate["title"]
@@ -469,7 +475,7 @@ def main() -> None:
     guide = workbook.active
     guide.title = "使用说明"
     guide_rows = [
-        ["小小书架 · 162 候选人工审核工作簿", "v4：A0/A1/A2审核；v1–v3保留"],
+        ["小小书架 · 162 候选人工审核工作簿", "v5：A0–A3全部决策；v1–v4保留"],
         ["生成日期", datetime.now().astimezone().isoformat(timespec="seconds")],
         ["数据来源", "data/review/mediacrawler_candidates.json"],
         ["候选总数", len(candidates)],
@@ -486,12 +492,13 @@ def main() -> None:
         ["审核顺序", "A0：跨平台重复、HANDOFF 优先书目、现有书库匹配；A1：高提及/负评/原创AI；A2：年龄或营销疑问；A3：常规候选。"],
         ["书目事实", "以出版社、图书馆目录、ISBN、Open Library 为 A 层来源；社交平台只作阅读体验线索。"],
         ["版本规则", "同书不同译本/出版社/ISBN 不混用；系列先确认具体册名和册数；英文原版字段不能直接当中文版字段。"],
-        ["决策字段", "human_status 与 decision 使用下拉；A0、A1、A2已回填，A3保留待审核。"],
+        ["决策字段", "human_status 与 decision 使用下拉；A0–A3共162条均已形成决策；归档不等于出版物不存在。"],
         ["版权字段", "rights_status=可占位表示使用标题占位，不代表已取得封面授权。"],
         ["A0回填", "10条定版回填（4新增+6合并），2条归档待后续。"],
         ["A1回填", "63条：10条单册入库；20条排除；33条拆册/合并/补证归档。"],
         ["A2回填", "75条：58条单册入库；1条合并；2条排除；14条补证归档。"],
-        ["库状态", "90条书目记录：84 approved、6 pending；pending不进入books.js。"],
+        ["A3回填", "12条：1条单册入库；11条证据不足归档补充资料。"],
+        ["库状态", f"{len(library)}条书目记录：{sum(b['review_status']=='approved' for b in library)} approved、{sum(b['review_status']=='pending' for b in library)} pending；pending不进入books.js。"],
         ["证据等级", "A=算术校验/官网；B=可靠书目页；B-=单一可靠来源；搜索摘要不作事实。"], 
         ["证据边界", "Evidence 工作表含 B 层平台片段，仅用于本地人工复核；公开仓库或公开报告不要复制这些片段。"],
         ["", ""],
