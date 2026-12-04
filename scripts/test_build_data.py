@@ -66,6 +66,14 @@ class BuildDataTests(unittest.TestCase):
         all_by_id = {book["id"]: book for book in books}
         self.assertEqual(all_by_id["frog-and-toad"]["original_title"], "Frog and Toad Are Friends")
         self.assertNotIn("纸板书", all_by_id["where-is-baby-bear"]["tags"])
+        # Group-2 external audit: filled years, institution translator, visible edition wording.
+        self.assertEqual(all_by_id["a2-36242679"]["published_year"], 2023)
+        self.assertEqual(all_by_id["a2-36242680"]["published_year"], 2023)
+        self.assertEqual(all_by_id["who-is-crying"]["translator"], "蒲蒲兰（机构）")
+        self.assertEqual(all_by_id["a2-10546116"]["translator"], "蒲蒲兰（机构）")
+        self.assertEqual(all_by_id["play-together"]["edition"], "2018 平装；信谊宝宝起步走；单册")
+        self.assertNotIn("装帧", all_by_id["a2-36242680"]["edition"])
+        self.assertNotIn("精装", all_by_id["a2-6785991"]["edition"])
         a3 = next(book for book in approved if book["id"] == "a3-ol27120705m")
         self.assertEqual(a3["isbn"], "9787543464612")
         self.assertEqual(a3["published_year"], 2007)

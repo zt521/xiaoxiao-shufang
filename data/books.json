@@ -912,14 +912,14 @@
       "published_year": 2009,
       "source_type": "a1_review",
       "source_urls": [
-        "https://book.douban.com/subject/3554095/",
+        "https://m.7jia8.com/book/93.html",
         "https://openlibrary.org/isbn/9787543471412.json"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
       "edition": "2009-02 精装；启发精选美国凯迪克大奖绘本；单册",
-      "notes": "候选原题“疯狂的星期二”按正式书名更正为“疯狂星期二”。年龄为项目编辑判断。"
+      "notes": "启发官方页确认题名、文图同人、河北教育出版社、ISBN、精装及凯迪克奖项，不标出版年月。OL 同 ISBN 记 2014-09 为编目/印次差异，不据此把 2009 改成 2014，也不称 2009-02 已由版权页核实。年龄为项目编辑判断。"
     },
     {
       "id": "play-together",
@@ -950,13 +950,13 @@
       "published_year": 2018,
       "source_type": "a1_review",
       "source_urls": [
-        "https://book.douban.com/subject/30382963/"
+        "https://www.sanmin.com.tw/product/index/006905703"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2018-02 精装；信谊宝宝起步走；单册",
-      "notes": "A1 单册；豆瓣直接书目。OL 该 ISBN 未命中，不否定豆瓣版次记录。年龄为编辑判断。"
+      "edition": "2018 平装；信谊宝宝起步走；单册",
+      "notes": "三民同 ISBN 页记平装、2018/08/01；现记录的精装与 2018-02 未获同页支持。装帧按两源一致（三民平裝 + AbeBooks Softcover）改平装；月份两说，只保留年份。译者信谊编辑部为机构。"
     },
     {
       "id": "dog-loves-drawing",
@@ -987,13 +987,14 @@
       "published_year": 2015,
       "source_type": "a1_review",
       "source_urls": [
-        "https://book.douban.com/subject/26423675/"
+        "https://www.sanmin.com.tw/product/index/005180991",
+        "http://www.poplar.com.cn/front/book/view/241"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2015-05 精装；单册",
-      "notes": "A1 单册；豆瓣直接书目。年龄为项目编辑判断。"
+      "edition": "2015-05 精装第1版；单册",
+      "notes": "三民与蒲公英页确认题名、作者、宁波出版社、2015-05、精装、版次1及 ISBN。译者杨玲玲、彭懿未在两页列出，保留原字段待版权页；年龄为项目编辑判断。"
     },
     {
       "id": "who-is-crying",
@@ -1001,7 +1002,7 @@
       "original_title": "",
       "author": "阿万纪美子",
       "illustrator": "上野纪子",
-      "translator": "",
+      "translator": "蒲蒲兰（机构）",
       "age_min": 0,
       "age_max": 1,
       "categories": [
@@ -1024,13 +1025,13 @@
       "published_year": 2010,
       "source_type": "a1_review",
       "source_urls": [
-        "https://book.douban.com/subject/4823863/"
+        "https://www.hui-ben.com/book_details.php?code=26440031001363_100000001363"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
       "edition": "2010-03 平装；聪明的小宝系列绘本；单册",
-      "notes": "A1 单册；正式书名带问号；豆瓣译者栏“蒲蒲兰”为品牌，不冒充个人译者。年龄为编辑判断。"
+      "notes": "绘本网页逐项列出阿万纪美子文、上野纪子图、蒲蒲兰译、连环画出版社、2010-3-1 及 ISBN。蒲蒲兰是机构，按项目规范写成「蒲蒲兰（机构）」，不冒充个人译者；年龄为项目编辑判断。"
     },
     {
       "id": "owl-archie",
@@ -1061,13 +1062,13 @@
       "published_year": 2011,
       "source_type": "a1_review",
       "source_urls": [
-        "https://book.douban.com/subject/6847603/"
+        "https://www.sanmin.com.tw/product/index/002696592"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
       "edition": "2011-09 精装；亮丽精美触摸书系列；单册",
-      "notes": "A1 单册；豆瓣与 Open Library 同 ISBN 记录互证。年龄为编辑判断。 荣信文化为机构，未确认个人译者，译者字段留空。"
+      "notes": "三民同 ISBN 页确认题名、作者、未来出版社、精装、一版与 ISBN，其出版日 2020/03/01 与现记录 2011-09 属同 ISBN 两个日期，未读版权页不判先后。年龄为项目编辑判断。"
     },
     {
       "id": "billy-bunny",
@@ -1098,14 +1099,13 @@
       "published_year": 2011,
       "source_type": "a1_review",
       "source_urls": [
-        "https://book.douban.com/subject/6847604/",
-        "https://openlibrary.org/isbn/9787541743115.json"
+        "https://www.sanmin.com.tw/product/index/002696591"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
       "edition": "2011-09 精装；亮丽精美触摸书系列；单册",
-      "notes": "A1 单册；豆瓣与 Open Library 同 ISBN 记录互证。年龄为编辑判断。 荣信文化为机构，未确认个人译者，译者字段留空。"
+      "notes": "三民同 ISBN 页确认题名、作者、未来出版社、2011-09、精装、一版与 ISBN。译者未列，保留空值；年龄为项目编辑判断。"
     },
     {
       "id": "sky-house",
@@ -1136,14 +1136,13 @@
       "published_year": 2018,
       "source_type": "a1_review",
       "source_urls": [
-        "https://book.douban.com/subject/30286495/",
-        "https://www.kaiseisha.co.jp/books/9784033326009"
+        "https://www.sanmin.com.tw/product/index/006838313"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2018-07 精装；100层的房子系列第4册；单册",
-      "notes": "A1 单册；豆瓣直接书目。同系列其他册不并入本条；年龄为项目编辑判断。"
+      "edition": "2018-07 精装；100层的房子系列第4册；40页；单册（三民同 ISBN 现售记 2023-04）",
+      "notes": "三民同 ISBN 页确认题名、岩井俊雄、肖潇译、北京科学技术出版社、精装40页及 ISBN；其 2023-04 为同 ISBN 现售/印次，不改 2018-07。年龄为项目编辑判断。"
     },
     {
       "id": "folded-ear-rabbit",
@@ -1174,13 +1173,14 @@
       "published_year": 2016,
       "source_type": "a1_review",
       "source_urls": [
-        "https://book.douban.com/subject/26872465/"
+        "https://www.sanmin.com.tw/product/index/005888481",
+        "https://product.suning.com/0070153176/12429851218.html"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
       "edition": "2016-04 平装；暖绘本·奇奇好棒；单册",
-      "notes": "A1 单册；豆瓣直接书目。年龄为项目编辑判断。"
+      "notes": "三民与苏宁同 ISBN 页确认题名、陕西人民出版社、平装与 ISBN，均未列作者/译者/出版日。2016-04 与杨玲玲、彭懿译仍只有原书目线索，保留并标注待版权页；年龄为项目编辑判断。"
     },
     {
       "id": "bear-good-idea",
@@ -1211,13 +1211,14 @@
       "published_year": 2015,
       "source_type": "a1_review",
       "source_urls": [
-        "https://book.douban.com/subject/26363807/"
+        "https://www.sanmin.com.tw/product/index/005122071",
+        "https://www.7jia8.com/book/144.html"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2015-05 精装；单册",
-      "notes": "A1 单册；豆瓣直接书目。年龄为项目编辑判断。"
+      "edition": "2015-05 精装一版；单册（三民同 ISBN 2023-11 记二版）",
+      "notes": "三民同 ISBN 页确认题名、安东尼·布朗、阿甲译、北京联合、精装及 ISBN，并明确 2023-11 为二版，说明 2015-05 是一版而非同版重印。年龄为项目编辑判断。"
     },
     {
       "id": "a2-36242679",
@@ -1245,16 +1246,16 @@
       "cover_url": "",
       "isbn": "9787501619979",
       "publisher": "人民文学出版社 / 天天出版社",
-      "published_year": 0,
+      "published_year": 2023,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/36242679/"
+        "https://www.sanmin.com.tw/product/index/011520055"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "精装；科学思维养成绘本（全2册）；单册",
-      "notes": "A2 单册；豆瓣直接书目，出版年缺失，按 0 保留，未猜年份。"
+      "edition": "2023-02 精装；科学思维养成绘本（全2册）；单册",
+      "notes": "三民同 ISBN 页给出 2023/02/01、精装与译者李悦琪，补入出版年（原值为空，不是改断言）。其出版社字段记「外国文学出版社」，与现记录「人民文学出版社 / 天天出版社」不一致，未读版权页不擅改，按待核保留。年龄为项目编辑判断。"
     },
     {
       "id": "a2-4753975",
@@ -1285,13 +1286,13 @@
       "published_year": 2010,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/4753975/"
+        "https://openlibrary.org/books/OL37071492M.json"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2010-10 精装；小贝壳绘本馆；100层的房子系列第1册",
-      "notes": "A2 单册；与现有《天空100层的房子》是同系列不同单册，不合并。"
+      "edition": "2010-10 精装；小贝壳绘本馆；100层的房子系列第1册；40页",
+      "notes": "OL 同 ISBN 中文版记录给出 2010-10-01、北京科学技术出版社、精装40页、译者于海洋、原作 100かいだてのいえ。未取得中文版权页，页数与日期以 OL 编目为准；年龄为项目编辑判断。"
     },
     {
       "id": "a2-2117871",
@@ -1322,13 +1323,13 @@
       "published_year": 2007,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/2117871/"
+        "https://www.sanmin.com.tw/product/index/001300830"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
       "edition": "2007-04 精装；启发精选国际大师名作绘本；单册",
-      "notes": "A2 单册；豆瓣直接书目。年龄为项目编辑判断。"
+      "notes": "三民同 ISBN 页确认题名、作者、精装与 ISBN，出版日记 2020/11/01，与现记录 2007-04 属同 ISBN 两个日期。其出版社字段写「河北麦田图书公司」，与现记录河北教育出版社不同，未读版权页不改，按出版社变体待核。年龄为项目编辑判断。"
     },
     {
       "id": "a2-6785991",
@@ -1359,13 +1360,13 @@
       "published_year": 2012,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/6785991/"
+        "https://www.sanmin.com.tw/product/index/002795152"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2012-01 精装；爱心树童书；单册",
-      "notes": "A2 单册；豆瓣直接书目。另有2018同题记录，不混用。"
+      "edition": "2012-01；爱心树童书；单册",
+      "notes": "三民同 ISBN 页记平装、2012/01/01、译者猿渡静子；装帧只有单源且与现记录冲突，按可见字段规则删去装帧断言，不把「待核」写进页面。年份与译者一致。年龄为项目编辑判断。"
     },
     {
       "id": "a2-26277553",
@@ -1396,13 +1397,13 @@
       "published_year": 2014,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/26277553/"
+        "https://www.sanmin.com.tw/product/index/004794387"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2014-06 精装；信谊宝宝起步走·亲子游戏动动儿歌；单册",
-      "notes": "A2 单册；豆瓣直接书目。附DVD信息不改变图书版次。"
+      "edition": "2014-06 精装；信谊宝宝起步走·亲子游戏动动儿歌；36页；单册",
+      "notes": "三民同 ISBN 页确认题名、作者李紫蓉、明天出版社、2014-06、精装36页与 ISBN。绘者崔丽君未列，保留原字段；年龄为项目编辑判断。"
     },
     {
       "id": "a2-6042356",
@@ -1433,13 +1434,13 @@
       "published_year": 2011,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/6042356/"
+        "http://magicstoryhouse.com/goods.php?id=391"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2011-05 精装；启发精选国际大师名作绘本；单册",
-      "notes": "A2 单册；豆瓣直接书目。文字量偏多，按5–6岁入库。"
+      "edition": "2011-05 精装第1版；启发精选国际大师名作绘本；单册",
+      "notes": "同 ISBN 商品页确认河北教育出版社、2011-5-1、版次1与 ISBN。译者黄筱茵未在该页出现，保留原字段；年龄为项目编辑判断。"
     },
     {
       "id": "a2-36522004",
@@ -1470,13 +1471,13 @@
       "published_year": 2023,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/36522004/"
+        "https://www.sanmin.com.tw/product/index/015084431"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2023-08 精装；单册",
-      "notes": "A2 单册；正式书名按版权页用《嘟——嘟嘟嘟坐巴士》。"
+      "edition": "2023-08 精装；单册；30页",
+      "notes": "三民同 ISBN 页确认作者许玲玲、2023-08、精装30页、一版与 ISBN；其题名不带破折号，现记录「嘟——嘟嘟嘟坐巴士」保留并标为书名变体待版权页。出版社字段三民记外国文学出版社，与现记录不一致，未读版权页不改。年龄为项目编辑判断。"
     },
     {
       "id": "a2-36610257",
@@ -1507,13 +1508,13 @@
       "published_year": 2023,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/36610257/"
+        "https://www.sanmin.com.tw/product/index/012754402"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2023-10 精装；单册",
-      "notes": "A2 单册；豆瓣直接书目。末段涉及抽象情绪，建议共读。"
+      "edition": "2023-10 精装一版一次；单册",
+      "notes": "三民同 ISBN 页确认题名、陈裕华与王笑笑、2023-10、精装、一版一次与 ISBN；该页未区分文/图，现记录的文图分工保留待版权页。出版社字段三民记外国文学出版社，与现记录不一致，未读版权页不改。年龄为项目编辑判断。"
     },
     {
       "id": "a2-36242680",
@@ -1541,16 +1542,16 @@
       "cover_url": "",
       "isbn": "9787501619986",
       "publisher": "人民文学出版社 / 天天出版社",
-      "published_year": 0,
+      "published_year": 2023,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/36242680/"
+        "https://www.sanmin.com.tw/product/index/011520056"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "精装；科学思维养成绘本（全2册）；单册",
-      "notes": "A2 单册；豆瓣出版时间字段缺失，年份按0保留。"
+      "edition": "2023-02；科学思维养成绘本（全2册）；单册",
+      "notes": "三民同 ISBN 页给出 2023/02/01、译者李悦琪与平装，补入出版年（原值为空）。装帧单源冲突，按可见字段规则删去断言；出版社与现记录不一致，按待核保留不擅改。年龄为项目编辑判断。"
     },
     {
       "id": "a2-34970850",
@@ -1581,13 +1582,13 @@
       "published_year": 2020,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/34970850/"
+        "https://www.sanmin.com.tw/product/index/007684487"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2020 精装；给孩子的第一套财商启蒙书；单册",
-      "notes": "A2 单册；同系列其他三册不并入本条。"
+      "edition": "2020 精装；给孩子的第一套财商启蒙书；32页；单册（三民同 ISBN 现售记 2023-02）",
+      "notes": "三民同 ISBN 页确认题名、作者、河南文艺出版社、精装32页、一版与 ISBN；其 2023-02-20 为同 ISBN 现售/印次，不改 2020。译者余治莹未在该页出现。年龄为项目编辑判断。"
     },
     {
       "id": "a2-10546116",
@@ -1595,7 +1596,7 @@
       "original_title": "おちんちんの話",
       "author": "山本直英",
       "illustrator": "佐藤真纪子",
-      "translator": "",
+      "translator": "蒲蒲兰（机构）",
       "age_min": 4,
       "age_max": 5,
       "categories": [
@@ -1618,13 +1619,14 @@
       "published_year": 2012,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/10546116/"
+        "https://www.sanmin.com.tw/product/index/003445432",
+        "http://magicstoryhouse.com/goods.php?id=589"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2012 精装；蒲蒲兰绘本馆；单册",
-      "notes": "A2 单册；豆瓣直接书目。译者栏“蒲蒲兰”为品牌，不冒充个人译者；家长按孩子理解力共读。"
+      "edition": "2012-07 精装第1版；蒲蒲兰绘本馆；36页；单册",
+      "notes": "两页同 ISBN 互证：山本直英文、佐藤真纪子图、蒲蒲兰译、连环画出版社、2012-07、精装36页、版次1。蒲蒲兰为机构，按项目规范写「蒲蒲兰（机构）」。年龄为项目编辑判断。"
     },
     {
       "id": "a2-27017234",
@@ -1655,13 +1657,13 @@
       "published_year": 2016,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/27017234/"
+        "https://www.sanmin.com.tw/product/index/006034514"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2016 精装；乐乐趣豪华科普翻翻书；单册",
-      "notes": "A2 单册；与《我们的身体》同系列但独立成册。宇宙部分较抽象，建议5–6岁共读。"
+      "edition": "2016-09 精装第1版；乐乐趣豪华科普翻翻书；40页；单册",
+      "notes": "三民同 ISBN 页确认题名、帕斯卡尔·艾德兰、未来出版社、2016-09、精装40页、版次1 与 ISBN。译者王娅、高健与绘者劳伦·理查德未在该页出现，保留原字段。年龄为项目编辑判断。"
     },
     {
       "id": "a2-10831090",
@@ -1692,13 +1694,13 @@
       "published_year": 2012,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/10831090/"
+        "https://www.sanmin.com.tw/product/index/003558150"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
       "edition": "2012 精装；乐乐趣豪华科普翻翻书；单册",
-      "notes": "A2 单册；豆瓣直接书目。译者栏“荣信文化”为品牌，不冒充个人译者。"
+      "notes": "三民同 ISBN 页确认题名、作者、未来出版社、精装、版次1与 ISBN；其 2020-04 为同 ISBN 现售/印次，不改 2012。绘者与译者未在该页出现。年龄为项目编辑判断。"
     },
     {
       "id": "a2-30445412",
@@ -1729,13 +1731,13 @@
       "published_year": 2018,
       "source_type": "a2_review",
       "source_urls": [
-        "https://book.douban.com/subject/30445412/"
+        "https://www.sanmin.com.tw/product/index/006996953"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
-      "edition": "2018 精装；巴亚桥童书；单册",
-      "notes": "A2 单册；豆瓣直接书目。88页为图版式，不按文字量判年龄。"
+      "edition": "2018-11 精装；巴亚桥童书；88页；单册",
+      "notes": "三民同 ISBN 页确认题名、埃尔维·杜莱、浙江少年儿童出版社、2018-11、精装88页、一版与 ISBN。译者叶岱未在该页出现，保留原字段。年龄为项目编辑判断。"
     },
     {
       "id": "a2-10809718",

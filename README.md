@@ -86,10 +86,11 @@ python scripts/process_mediacrawler.py
 
 ## 最终审核状态
 
-书库 96 条：92 approved、4 pending（不公开）；候选 162 条：78通过、7合并、22排除、55补证归档。全库本地一致性、内容安全和数据包复核已完成；外部书目复验第1组23条已按建议修正（含2本转approved、5条冲突字段纠正），第2组23条已完成核查待回填，其余书目仍按既有定版证据，不冒充全库版权页重验。
+书库 96 条：92 approved、4 pending（不公开）；候选 162 条：78通过、7合并、22排除、55补证归档。全库本地一致性、内容安全和数据包复核已完成；外部书目复验第1、2组共46条已按建议修正（含2本转approved、5条冲突字段纠正、3条删去无据装帧断言），其余书目仍按既有定版证据，不冒充全库版权页重验。
 
 - [A3重开定版/归档](data/review/a3_reopened_finalization_2026-12-04.md)
 - [外部复验第1组修正](data/review/external_audit_group1_fix_2026-12-04.md)
+- [外部复验第2组修正](data/review/external_audit_group2_fix_2026-12-04.md)
 - [外部复验第2组报告](data/review/external_audit_group2.md)
 - [A3逐条定版/归档（首轮）](data/review/a3_finalization_2026-12-04.md)
 - [全库最终复核](data/review/final_library_audit_2026-12-04.md)
