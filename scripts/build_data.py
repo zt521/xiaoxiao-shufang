@@ -79,6 +79,13 @@ def main() -> None:
             parts = urlsplit(url)
             if url != url.strip() or parts.scheme not in ("http", "https") or not parts.netloc:
                 fail(f"{where}: source_urls must contain absolute HTTP(S) URLs")
+        if "content_sources" in book:
+            if not isinstance(book["content_sources"], list) or not all(isinstance(item, str) for item in book["content_sources"]):
+                fail(f"{where}: content_sources must be a string list")
+            for url in book["content_sources"]:
+                parts = urlsplit(url)
+                if url != url.strip() or parts.scheme not in ("http", "https") or not parts.netloc:
+                    fail(f"{where}: content_sources must contain absolute HTTP(S) URLs")
         if book["review_status"] != "approved":
             continue
         if not isinstance(book["age_min"], int) or isinstance(book["age_min"], bool) or not isinstance(book["age_max"], int) or isinstance(book["age_max"], bool):

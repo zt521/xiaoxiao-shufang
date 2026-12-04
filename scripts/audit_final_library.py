@@ -13,10 +13,10 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "data" / "review"
-CURRENT = R / "manual_review_2026-12-03_v10.xlsx"
-PREVIOUS = R / "manual_review_2026-12-03_v9.xlsx"
-PUBLIC = R / "manual_review_2026-12-03_v10_public.xlsx"
-CURRENT_CSV = R / "manual_review_2026-12-03_v10.csv"
+CURRENT = R / "manual_review_2026-12-03_v11.xlsx"
+PREVIOUS = R / "manual_review_2026-12-03_v10.xlsx"
+PUBLIC = R / "manual_review_2026-12-03_v11_public.xlsx"
+CURRENT_CSV = R / "manual_review_2026-12-03_v11.csv"
 REOPENED = {
     "a3-farm-sounds",
     "a3-i-like-myself",

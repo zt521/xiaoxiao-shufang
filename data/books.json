@@ -3460,11 +3460,7 @@
       "minutes": 4,
       "difficulty": "陪读",
       "source_urls": [
-        "https://www.jielibj.com/book_3796.html",
-        "https://www.douyin.com/video/7224122324793036044",
-        "https://www.xiaohongshu.com/explore/6a0e73ee000000000702d350",
-        "https://www.xiaohongshu.com/explore/6885b715000000000b01d60b",
-        "https://search.bilibili.com/all?keyword=%E5%86%9C%E5%9C%BA%E9%87%8C%E8%BE%B9%E8%B0%81%E5%9C%A8%E5%90%B5"
+        "https://www.jielibj.com/book_3796.html"
       ],
       "notes": "接力出版社单册详情支持正题名、机构作者、容墨译、2019-01-01、ISBN及第1版。原候选‘里面’为检索别名，正题名用‘里边’。绘者未单列，原文题名与个人原版责任者未映射，留空；不猜按钮数、电池型号或安全认证。1–2岁及分钟数为项目编辑建议，非官方适龄。封面使用标题占位，未取得图像授权。 2026-12-04 内容复核：摘要依据抖音整本朗读稿与小红书两条逐页讲解（三条互证，链接见 source_urls），不是版权页或出版社简介；按钮数量、电池型号仍未写入。",
       "cover_url": "",
@@ -3477,6 +3473,12 @@
         "独立绘者",
         "原文题名",
         "实物安全说明"
+      ],
+      "content_sources": [
+        "https://www.douyin.com/video/7224122324793036044",
+        "https://www.xiaohongshu.com/explore/6a0e73ee000000000702d350",
+        "https://www.xiaohongshu.com/explore/6885b715000000000b01d60b",
+        "https://search.bilibili.com/all?keyword=%E5%86%9C%E5%9C%BA%E9%87%8C%E8%BE%B9%E8%B0%81%E5%9C%A8%E5%90%B5"
       ]
     },
     {
@@ -3510,12 +3512,7 @@
         "https://www.sanmin.com.tw/product/index/007942936",
         "https://www.hongniba.com.cn/bookclub/bookinfo.jsp?bookid=30016980&module=search",
         "https://www.sanmin.com.tw/product/index/001307547",
-        "https://www.sanmin.com.tw/product/index/012069795",
-        "https://www.xiaohongshu.com/explore/67a6bb94000000001703b187",
-        "https://www.xiaohongshu.com/explore/6a3caf420000000016025077",
-        "https://www.douyin.com/video/7530992362428910863",
-        "https://www.douyin.com/video/7322417720337665306",
-        "https://www.bilibili.com/video/av923582198"
+        "https://www.sanmin.com.tw/product/index/012069795"
       ],
       "notes": "三民2018单册页与红泥巴逐册ISBN支持所选书目；文图同人为系列责任说明。数字版次及印次未知，不写第1版。简介只采用2023异版中明确此作品的宽泛故事信息，属于作品级参考，未亲见2018内文，未证明两版文字或删改一致。2006亦青译、2009套装ISBN和2023浙江套装出版字段均不移入本册。原平台只用来解题名身份，不作出版证据。3–4岁与分钟数为编辑建议；封面占位。 2026-12-04 内容复核：摘要依据小红书两条（开头自我欣赏）、抖音两条（看到朋友本领后怀疑自己、认识自我的主题）与 B 站一条整本朗读（鸭子会飞、兔子认字、练习失败、野兔点破），四条互证，非版权页或出版社简介；「练习飞翔、学认字都没成功」由 B 站朗读稿直接支持。译者字段保持库内原值，本轮不新增译者信息。",
       "cover_url": "",
@@ -3528,6 +3525,13 @@
         "2018数字版次及印次",
         "2018同版详细内文",
         "原文题名"
+      ],
+      "content_sources": [
+        "https://www.xiaohongshu.com/explore/67a6bb94000000001703b187",
+        "https://www.xiaohongshu.com/explore/6a3caf420000000016025077",
+        "https://www.douyin.com/video/7530992362428910863",
+        "https://www.douyin.com/video/7322417720337665306",
+        "https://www.bilibili.com/video/av923582198"
       ]
     },
     {
@@ -3561,10 +3565,7 @@
         "https://www.sanmin.com.tw/product/index/009495857",
         "https://www.chinesebookonline.com/store/product/82915/我是一只猫_简体.html",
         "https://www.cite.com.my/product_info.php?products_id=1129913",
-        "https://thebrightagency.com/us/case-studies/i-am-a-cat-by-galia-bernstein-behind-the-book",
-        "https://www.xiaohongshu.com/explore/684acba5000000002202b539",
-        "https://www.xiaohongshu.com/explore/65cc3c5500000000070056fa",
-        "https://baike.baidu.com/item/%E6%88%91%E6%98%AF%E4%B8%80%E5%8F%AA%E7%8C%AB/57938138"
+        "https://thebrightagency.com/us/case-studies/i-am-a-cat-by-galia-bernstein-behind-the-book"
       ],
       "notes": "三家正规书店同ISBN支持简体题名、作者、出版社和2021年；孙淇译及一版由三民支持。三个页面月日不一致，仅采用共同年份，不猜印次和页数。原作作者绘者身份由经纪机构正文辅助，原作2018年不移入简体字段；被放弃的体能任务早期结尾不写入摘要。未见中文版权页或整本内页。4–5岁及分钟数为编辑建议；封面占位。 2026-12-04 内容复核：摘要依据小红书两条用户讲解（质疑部分）与百度百科词条（论证与结局：耳朵、鼻子、胡须、尾巴、牙齿、爪子、夜视眼睛），非版权页；两条平台帖的大猫名单不同（美洲狮/美洲豹 vs 黑豹/山狮），摘要只写共同出现的狮子、猎豹、老虎。百科词条另记 40 页、精装、2021-05-01、定价 49.8、孙淇译，页数与月日仍以版权页为准，edition 本轮不改。",
       "cover_url": "",
@@ -3577,6 +3578,11 @@
         "出版月日冲突",
         "印次",
         "页数"
+      ],
+      "content_sources": [
+        "https://www.xiaohongshu.com/explore/684acba5000000002202b539",
+        "https://www.xiaohongshu.com/explore/65cc3c5500000000070056fa",
+        "https://baike.baidu.com/item/%E6%88%91%E6%98%AF%E4%B8%80%E5%8F%AA%E7%8C%AB/57938138"
       ]
     },
     {
@@ -3609,12 +3615,7 @@
       "source_urls": [
         "https://item.xhsd.com/items/110000102529993",
         "https://www.chinesebookonline.com/store/product/69792/我的幸运一天_简体.html",
-        "https://www.penguinrandomhouse.com/books/286812/my-lucky-day-by-keiko-kasza-illustrated-by-keiko-kasza/",
-        "https://www.xiaohongshu.com/explore/6948f4bf000000000d038946",
-        "https://www.xiaohongshu.com/explore/67b5b993000000000603dfc2",
-        "https://www.douyin.com/video/7702714109352490138",
-        "https://www.bilibili.com/video/av117626286185438",
-        "https://baike.baidu.com/item/%E6%88%91%E7%9A%84%E5%B9%B8%E8%BF%90%E4%B8%80%E5%A4%A9/2349383"
+        "https://www.penguinrandomhouse.com/books/286812/my-lucky-day-by-keiko-kasza-illustrated-by-keiko-kasza/"
       ],
       "notes": "新华和采风支持所选2016商品的ISBN、文图译者、出版社和精装单册。新华原字段为‘出次2’，尚无版权页规范版次，edition_number留空，不宣称2016二版；其‘首版时间2016’不当中文译本或作品首次出版年。三民同ISBN2023二版为另商品日期，不反推2016印次。中文页确认狐狸小猪反转，洗澡吃饱按摩细节参考原作出版社，未亲见2016逐字译文。4–5岁及分钟数为编辑建议；封面占位。 2026-12-04 内容复核：摘要依据小红书两条 + 抖音一条 + B 站一条用户讲解，并以百度百科词条（「误闯」「洗澡、喂食、按摩」「成功逃脱」）核对，非版权页或出版社简介；「误闯」「小甜饼」「狐狸累倒」三个细节均有两条以上支持。",
       "cover_url": "",
@@ -3626,6 +3627,13 @@
       "unresolved_fields": [
         "数字版次及印次",
         "2016版权页与逐字译文"
+      ],
+      "content_sources": [
+        "https://www.xiaohongshu.com/explore/6948f4bf000000000d038946",
+        "https://www.xiaohongshu.com/explore/67b5b993000000000603dfc2",
+        "https://www.douyin.com/video/7702714109352490138",
+        "https://www.bilibili.com/video/av117626286185438",
+        "https://baike.baidu.com/item/%E6%88%91%E7%9A%84%E5%B9%B8%E8%BF%90%E4%B8%80%E5%A4%A9/2349383"
       ]
     },
     {
@@ -3659,11 +3667,7 @@
         "https://www.nationalreading.gov.cn/hstj/seyd/202405/t20240527_849752.html",
         "http://www.tsxcfw.com/bookshow.asp?id=2833454",
         "https://www.cbbr.com.cn/contents/464/90262.html",
-        "https://m.bookdao.com/book.aspx?bookid=4340657",
-        "https://www.douyin.com/video/7450529763220917530",
-        "https://www.douyin.com/video/7713228771121759040",
-        "https://www.xiaohongshu.com/explore/69b645b9000000001a024bb5",
-        "https://www.xiaohongshu.com/explore/69be7007000000001b023f24"
+        "https://m.bookdao.com/book.aspx?bookid=4340657"
       ],
       "notes": "全民阅读网推荐、馆配单册详情及出版传媒商报书讯成套支持郭振媛文、朱成梁图、安徽少儿、2024-01及ISBN。系中国原创，译者不适用；版次、印次与页数未知，不写第1版。馆配营销标题添‘儿’，正题名依正式推荐与书讯用‘我的牙去哪了’。内容来自正式简介，不冒称整本审读。5–6岁为项目编辑区间（不是把商家3–6岁当官方认证），分钟数为编辑建议；封面占位。 2026-12-04 内容复核：摘要依据抖音两条 + 小红书两条用户讲解（跨平台互证），非版权页或出版社简介；「斑马医生」只有一条提到，摘要写作「准备去种一颗牙」，不写医生名字。",
       "cover_url": "",
@@ -3676,6 +3680,12 @@
         "数字版次",
         "印次",
         "页数"
+      ],
+      "content_sources": [
+        "https://www.douyin.com/video/7450529763220917530",
+        "https://www.douyin.com/video/7713228771121759040",
+        "https://www.xiaohongshu.com/explore/69b645b9000000001a024bb5",
+        "https://www.xiaohongshu.com/explore/69be7007000000001b023f24"
       ]
     }
   ]

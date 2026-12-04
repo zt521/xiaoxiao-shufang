@@ -74,6 +74,13 @@ class BuildDataTests(unittest.TestCase):
         self.assertEqual(all_by_id["play-together"]["edition"], "2018 平装；信谊宝宝起步走；单册")
         self.assertNotIn("装帧", all_by_id["a2-36242680"]["edition"])
         self.assertNotIn("精装", all_by_id["a2-6785991"]["edition"])
+        # Platform read-alouds live in content_sources, never in bibliographic source_urls.
+        platform_marks = ("douyin.com", "xiaohongshu.com", "bilibili.com", "baike.baidu.com")
+        for book_id in ("a3-farm-sounds", "a3-i-like-myself", "a3-i-am-a-cat", "a3-my-lucky-day", "a3-where-is-my-tooth"):
+            record = all_by_id[book_id]
+            self.assertTrue(record["content_sources"], book_id)
+            self.assertFalse(any(mark in url for url in record["source_urls"] for mark in platform_marks), book_id)
+            self.assertFalse(any(mark in url for url in record["content_sources"] for mark in ("sanmin.com.tw", "openlibrary.org")), book_id)
         # Group-3 external audit: plot summaries re-anchored to the same-ISBN page text,
         # binding claims dropped where a single bookstore page disagreed.
         self.assertEqual(all_by_id["a2-21318865"]["edition"], "2013；100层童书馆；单册")
@@ -143,7 +150,7 @@ class BuildDataTests(unittest.TestCase):
         ):
             book = all_by_id[platform_id]
             self.assertIn("2026-12-04 内容复核", book["notes"])
-            urls = " ".join(book["source_urls"])
+            urls = " ".join(book["content_sources"])
             self.assertTrue("douyin.com" in urls or "xiaohongshu.com" in urls)
         a3 = next(book for book in approved if book["id"] == "a3-ol27120705m")
         self.assertEqual(a3["isbn"], "9787543464612")
