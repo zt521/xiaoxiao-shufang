@@ -1,11 +1,13 @@
 {
-  // 小小书架 —— 纯静态站，没有 Worker 脚本，只发静态资源。
-  // Cloudflare Workers Builds 会先跑 Build command 把站点文件复制进 dist/，
-  // 再由 npx wrangler deploy 把 dist/ 作为 assets 上传。
-  // 本地预览不受影响，仍然是 python -m http.server 8080。
+  // 小小书架 —— 纯静态站。
+  // 部署走 Cloudflare Pages 的 Direct Upload（本机 wrangler pages deploy），
+  // 不经过 Workers Builds，也不需要云端构建。
+  //
+  // 构建产物在 ./dist，由下面这条命令在本地生成：
+  //   rm -rf dist && mkdir -p dist/data && cp index.html admin.html app.js admin.js styles.css dist/ && cp -r assets dist/ && cp data/books.js data/books.json dist/data/
+  //
+  // 部署：
+  //   wrangler pages deploy
   "name": "xiaoxiao-shufang",
-  "compatibility_date": "2026-12-04",
-  "assets": {
-    "directory": "./dist"
-  }
+  "pages_build_output_dir": "./dist"
 }

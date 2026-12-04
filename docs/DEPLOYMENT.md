@@ -1,73 +1,114 @@
 # 免费部署指南
 
-> 2026-12 更新：Cloudflare 已把新项目的入口从 Pages 换到 **Workers（静态资源）**。
-> 本文档以 Workers 为主路径，Pages 老流程保留在后面备查。
+> 2026-12-04 实测结论：
+> **Cloudflare Workers（静态资源）在本账号上不可用** —— `wrangler deploy` 上传成功，
+> 但所有请求返回 `500 / error code: 1101`，本地 `wrangler dev` 完全正常。
+> 同时 Workers Builds 被账号级封禁。
+> **Pages Direct Upload 可用**，当前站点就跑在这条路径上。
 
-## 方案 A：Cloudflare Workers + 静态资源（当前主路径）
+## 当前线上
 
-适合：内部使用、需要 Cloudflare Access 锁访问、仓库可以保持私有。
-
-### 0. 仓库侧已经准备好的东西
-
-| 文件 | 作用 |
+| 项 | 值 |
 |---|---|
-| `wrangler.jsonc` | 告诉 wrangler 发哪个目录（`assets.directory = ./dist`） |
-| `dist/` | 构建时生成的静态资源暂存目录，已进 `.gitignore`，不进仓库 |
+| 自定义域名（对外） | `https://ztcx.kdns.fr` |
+| 默认地址（调试） | `https://xiaoxiao-shufang.pages.dev` |
+| 部署方式 | 本机 `wrangler pages deploy`（Direct Upload，不经云端构建） |
+| 访问控制 | 公开访问，未启用 Access；靠 `noindex` 阻止搜索引擎收录 |
+| 构建产物 | `./dist`，本地生成，已进 `.gitignore` |
 
-站点本身没有 Worker 脚本，只发静态文件，所以 `wrangler.jsonc` 里不需要 `main`，也不需要 `ASSETS` binding。
+> 域名 `ztcx.kdns.fr` 是 kdns.fr（DNS 托管在 nebus.fr）下的免费子域，通过 CNAME 拉平指向 Pages。
+> 根域所有权不在我们手上，服务方关停则域名失效。长期使用建议换自有域名。
 
-### 1. 创建项目
+---
 
-1. <https://dash.cloudflare.com> → **Workers & Pages** → **Create application**
-2. 选 **Connect to Git** → 授权 GitHub → 选 `zt521/xiaoxiao-shufang`
-3. 按下面这张表填，其余保持默认：
+## 1. 本机准备（只需做一次）
 
-| 字段 | 值 |
-|---|---|
-| Project name | `xiaoxiao-shufang`（必须与 `wrangler.jsonc` 的 `name` 一致） |
-| Build command | 见下方「构建命令」 |
-| Deploy command | `npx wrangler deploy`（默认值，不用改） |
-| Preview command | `npx wrangler preview`（默认值，不用改） |
-| Enable Preview builds | **关闭** |
-| Protect with Cloudflare Access | **开启** |
+```powershell
+# npm 走国内镜像
+npm config set registry https://registry.npmmirror.com --location=user
 
-**构建命令**（一行，把站点文件复制进 `dist/`）：
+# 安装 wrangler
+npm install -g wrangler@4
 
-```bash
-rm -rf dist && mkdir -p dist/data && cp index.html admin.html app.js admin.js styles.css dist/ && cp -r assets dist/ && cp data/books.js data/books.json dist/data/
+# 登录（浏览器 OAuth，窗口约两分钟）
+wrangler.cmd login
 ```
 
-只复制运行时要用的 12 个文件（约 610 KB）。`scripts/`、`docs/`、`data/review/`、`data/raw/` 都不上传。
+> PowerShell 执行策略会拦 `.ps1`，所以命令一律用 `.cmd` 后缀：
+> `wrangler.cmd`、`npm.cmd`、`npx.cmd`。直接敲 `wrangler` 会报「无法加载文件」。
 
-**为什么构建命令里不跑 `build_data.py`**：`data/books.js` 已提交在仓库里，`.github/workflows/validate.yml` 会用 `git diff --exit-code` 挡住不同步的 push。部署环境不需要 Python。
+## 2. 生成 dist 并部署
 
-### 2. 两个开关的含义
+```powershell
+cd G:\apk\小小书架
 
-- **Enable Preview builds 关**：每个分支会生成一个 `<hash>.xiaoxiao-shufang.workers.dev` 预览域名，默认公开。内部站不需要，关掉直接消除这个后门。
-- **Protect with Cloudflare Access 开**：部署后访问会先要求邮箱验证码，只有被允许的邮箱能进。
+# 1) 先确认数据同步
+python scripts/build_data.py
 
-### 3. 部署后配置 Access 策略
+# 2) 生成静态产物（12 个文件，约 610 KB）
+if (Test-Path dist){  Remove-Item dist -Recurse -Force }
+New-Item -ItemType Directory -Path dist\data -Force | Out-Null
+Copy-Item index.html,admin.html,app.js,admin.js,styles.css dist\
+Copy-Item assets dist\ -Recurse
+Copy-Item data\books.js,data\books.json dist\data\
 
-1. <https://one.dash.cloudflare.com> → **Access → Applications**
-2. 找到自动创建的应用（名字同项目），点进去
-3. **Policies → Add a policy**：
+# 3) 部署
+wrangler.cmd pages deploy
+```
+
+`wrangler.jsonc` 里的 `pages_build_output_dir = ./dist` 会让 `wrangler pages deploy`
+自动读取 `dist/`，不需要再传目录参数。
+
+成功输出形如：
+
+```
+✨ Success! Uploaded 12 files
+✨ Deployment complete! Take a peek over at https://<hash>.xiaoxiao-shufang.pages.dev
+```
+
+生产地址仍是 `https://xiaoxiao-shufang.pages.dev`。
+
+**为什么只上传 12 个文件**：`scripts/`、`docs/`、`data/review/`、`data/raw/` 一个都不发。
+`data/review/` 下的证据件本来就该留在本地。
+
+**为什么不跑 `build_data.py` 再部署**：`data/books.js` 已提交在仓库里，
+`.github/workflows/validate.yml` 用 `git diff --exit-code` 挡住不同步的 push。
+部署只需要现成的产物。
+
+## 3. 配置 Cloudflare Access（可选，当前未启用）
+
+> 当前站点是**公开**的，链接发给朋友直接用，不经过登录页。
+> 靠 `index.html` 的 `<meta name="robots">` 和 `_headers` 的 `X-Robots-Tag`
+> 阻止搜索引擎收录。若日后需要限制访问，按下面步骤开锁。
+
+Pages 项目默认**完全公开**。锁访问：
+
+1. <https://one.dash.cloudflare.com> → **Access → Applications → Add an application → Self-hosted**
+2. Application name：`小小书架`
+3. Public hostname：`xiaoxiao-shufang.pages.dev`
+4. Session Duration：`24 hours`
+5. **Add policy**：
    - Action：`Allow`
-   - Include → `Emails` → 填允许访问的邮箱，一行一个
-   - 或 `Emails ending in` → `@你的域名`
-4. **Authentication**：确认 `One-time PIN` 已启用（默认开），不需要配 Google/GitHub IdP
-5. Session Duration 建议 `24 hours`
+   - Include → `Emails` → 允许访问的邮箱，一行一个
+6. **Login methods**：确认 `One-time PIN` 已启用（默认开，不需要配 IdP）
+7. 保存
 
-### 4. 验证
+再建第二条应用覆盖预览域名 `*.xiaoxiao-shufang.pages.dev`，策略同上。
+**漏了这条，每次部署生成的 `<hash>.xiaoxiao-shufang.pages.dev` 就是公开后门。**
+
+验证：无痕窗口打开站点，应该先跳 Cloudflare Access 登录页。
+
+## 4. 验证清单
 
 | 检查 | 期望 |
 |---|---|
-| 无痕窗口打开站点 | 先跳 Cloudflare Access 登录页，不是书架 |
-| 输验证码后 | 书架出现，95 本书 |
-| `/data/books.js` | 200，首行 `window.LITTLE_SHELF_BOOKS = [` |
-| `/admin.html` | 200 |
+| 无痕打开生产地址 | 先要邮箱验证码 |
+| 输码后首页 | 书架出现，标题「小小书架 · 0–6 岁孩子的选书桌」 |
+| `/data/books.js` | 200，`window.LITTLE_SHELF_BOOKS = [` |
+| `/admin.html` | 308 → `/admin`，200 |
 | 浏览器控制台 | 无 404 |
 
-### 5. 日常更新
+## 5. 日常更新
 
 ```powershell
 cd G:\apk\小小书架
@@ -76,91 +117,89 @@ python -m unittest discover -s scripts -p 'test_*.py'
 git add data/books.json data/books.js
 git commit -m "update books"
 git push
+
+# 重新生成 dist 并部署（第 2 节的第 2、3 步）
 ```
 
-push 到 `main` 后自动重新构建部署，约 20–60 秒。
+回滚：Pages 项目 → **Deployments** → 选上一版 → `⋯` → **Rollback**。
 
-回滚：Workers 项目 → **Deployments** → 选上一个成功版本 → **Rollback**。
+## 6. 自定义域名（可选）
 
-### 6. 绑定自定义域名（可选）
+Pages 项目 → **Custom domains** → 加域名 → 按提示加 CNAME → 等证书。
 
-Workers → 项目 → **Settings → Domains & Routes → Add → Custom domain**。
-
-注意：Workers 的自定义域名要求该域名的 NS 托管在 Cloudflare。加完新域名要回 Access 把它也加进应用，否则新域名绕过访问锁。
-
----
-
-## 方案 B：Cloudflare Pages（老流程，仅老项目适用）
-
-Pages 仍可用，但新功能不再落在它上面。只有两种情况走这条：已经存在的 Pages 项目，或不想用 wrangler。
-
-配置：Framework preset `None`，Build command 留空，**Build output directory** `.`（被拒就填 `/`）。不需要 `wrangler.jsonc`。
+Pages 支持域名 NS 不在 Cloudflare 的情况（纯 CNAME 即可）。
+**加完记得回 Access 把新域名也加进应用。**
 
 ---
 
-## 方案 C：GitHub Pages
+## 方案 B：GitHub Pages（备用）
 
-免费版只支持 **public 仓库**。仓库转 private 后会失效，需要 GitHub Pro。
+仓库目前是 public，可以立刻用。缺点是站点完全公开，且仓库转 private 后失效（需 GitHub Pro）。
 
-1. 推到 GitHub → 仓库 **Settings → Pages**
-2. Source 选 **Deploy from a branch** → `main` → `/ (root)`
-3. 访问 `https://用户名.github.io/仓库名/`
+仓库 **Settings → Pages** → Deploy from a branch → `main` / `/ (root)`。
 
----
-
-## 方案 D：本地 / 内网预览
+## 方案 C：本地预览
 
 ```powershell
 cd G:\apk\小小书架
-python scripts/build_data.py
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-打开 <http://127.0.0.1:8080>。也可以直接双击 `index.html`（`data/books.js` 已生成，`file://` 下核心书单可用）。
+打开 <http://127.0.0.1:8080>。也可以直接双击 `index.html`。
 
 ---
 
-## 上线前检查
+## 已知问题
 
-- [ ] `books.js` 已生成并与 `books.json` 同步（`git diff --exit-code -- data/books.js`）
-- [ ] 所有书目来源可访问
-- [ ] 书封失效时有标题占位
-- [ ] 手机端测试通过
-- [ ] 访问控制已开启（内部站）
-- [ ] 预览构建已关闭，或预览域名同样加了访问锁
-- [ ] 书签图标、页面标题、描述已填写
-- [ ] 备份已推到 Git 仓库
+### Workers 路线为什么放弃
 
-## 常见问题
+| 现象 | 证据 |
+|---|---|
+| `wrangler deploy` 上传成功 | `Success! Uploaded 12 files` |
+| 所有路径 500 | `/`、`/app.js`、`/data/books.js`、甚至不存在的路径全部 500 |
+| 响应体 | `error code: 1101`（Worker threw exception） |
+| 本地 `wrangler dev` | `/`、`/app.js`、`/data/books.js` 全 200 |
+| `wrangler tail` | `Cannot tail a Worker which only has assets` |
 
-### 部署报 `Missing entry-point to Worker script or to assets directory`
-
-仓库根目录没有 `wrangler.jsonc`，或里面的 `assets.directory` 指向的目录不存在。检查构建命令是否真的生成了 `dist/`。
-
-### 页面打开了但书单空白
-
-打开浏览器控制台。通常是 `data/books.js` 不存在或语法错误。执行：
-
-```powershell
-python scripts/build_data.py
-```
+配置本身是对的（本地全绿），失败在平台侧，与本账号 Workers Builds 被封是同一状态。
+那个 Worker 已删除，不要再往这条路走。
 
 ### 部署成功但首页 404
 
-`assets.directory` 与构建产物目录不一致。看构建日志里 `dist/` 是否生成了 `index.html`。
+`dist/` 没生成或为空。检查第 2 节的 `Copy-Item` 是否报错。
 
-### GitHub Pages 样式丢失
+### 账号级限制：Workers Builds 被封
 
-检查所有引用是否使用相对路径。本项目已使用 `styles.css`、`app.js`、`assets/...`，可直接部署到子路径。
+2026-12-04 首次创建 Workers 项目时，控制台返回：
+
+```
+Your account is blocked from using Workers Builds.
+Contact abusereply@cloudflare.com.
+```
+
+这是**账号级**限制，不是项目配置问题。`wrangler pages deploy` 不受影响，
+所以当前部署路径照常可用。
+
+申诉已发至 `abusereply@cloudflare.com`（Trust & Safety），
+**工单号 `#24053518`**（2026-12-04 建立）。
+对方回的是 Zendesk 自动分诊回执，要求在线上方补「工单号 + 详细说明」。
+跟进要点：同一线程回复、不改主题、说明这是**自己账号被限制的申诉**
+而不是第三方滥用举报。
+
+**不要为此注册第二个账号** —— 会被判成规避封禁，原账号更难恢复。
+
+### `wrangler` 命令报「无法加载文件」
+
+PowerShell 执行策略拦 `.ps1`。改用 `wrangler.cmd`。
 
 ### 封面不显示
 
-Open Library 没有对应 ISBN 封面时会返回默认图或失败。页面会显示标题色块。可换成本地授权封面或补有效 ISBN。
+Open Library 没有对应 ISBN 封面时返回默认图或失败，页面显示标题色块。
 
 ### 收藏在不同设备上不同
 
-当前收藏只存本浏览器，这是零后端设计。跨设备同步需要后续账号系统。
+收藏只存本浏览器，零后端设计。
 
 ### 家长推荐没有出现在维护台
 
-推荐与维护台必须在同一浏览器、同一域名/端口下打开。换浏览器或清理站点数据后不会自动同步。
+推荐与维护台必须在同一浏览器、同一域名下打开。

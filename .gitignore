@@ -1,41 +1,22 @@
 __pycache__/
 *.pyc
 
-# Cloudflare Workers Builds 的静态资源暂存目录
+# 部署产物与 wrangler 本地状态
 dist/
+.wrangler/
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 .xl-taste/
+
+# 本地抓取页与人工导出页
 data/raw/*
 !data/raw/.gitkeep
 data/manual-pages/*
 !data/manual-pages/.gitkeep
-data/review/manual_review_*.xlsx
-!data/review/manual_review_2026-12-03_v4_public.xlsx
 
-# Local source snapshots and raw text are not public deliverables.
-data/review/a3_evidence/
-data/review/a3_group1_evidence/
-data/review/final_evidence/
-!data/review/manual_review_2026-12-03_v5_public.xlsx
+# 审核台账、候选清单、证据指针：只留本地，不进仓库
+data/review/
 
-# Group research JSON contains full source records; local evidence only.
-data/review/a3_research_group1.json
-data/review/a3_reopened_group1.json
-data/review/a3_reopened_group2.json
-data/review/external_audit_group1.json
-data/review/audit_evidence/
-
-!data/review/manual_review_2026-12-03_v6_public.xlsx
-!data/review/manual_review_2026-12-03_v7_public.xlsx
-!data/review/manual_review_2026-12-03_v8_public.xlsx
-!data/review/manual_review_2026-12-03_v11_public.xlsx
-!data/review/manual_review_2026-12-03_v12_public.xlsx
-!data/review/manual_review_2026-12-03_v13_public.xlsx
-!data/review/manual_review_2026-12-03_v14_public.xlsx
-!data/review/manual_review_2026-12-03_v15_public.xlsx
-!data/review/manual_review_2026-12-03_v9_public.xlsx
-!data/review/manual_review_2026-12-03_v10_public.xlsx
 ~\$*

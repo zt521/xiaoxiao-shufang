@@ -1,0 +1,4 @@
+# 给 Cloudflare Pages 用：全站禁止搜索引擎收录。
+# 站点只发给朋友，不希望被搜到。
+/*
+  X-Robots-Tag: noindex, nofollow
