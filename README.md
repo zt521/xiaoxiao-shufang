@@ -99,7 +99,11 @@ python scripts/process_mediacrawler.py
 - [外部复验第2组报告](data/review/external_audit_group2.md)
 - [A3逐条定版/归档（首轮）](data/review/a3_finalization_2026-12-04.md)
 - [全库最终复核](data/review/final_library_audit_2026-12-04.md)
-- 当前公开台账：`data/review/manual_review_2026-12-03_v7_public.xlsx`
+- 当前公开台账：`data/review/manual_review_2026-12-03_v11_public.xlsx`
+
+## 待定事项
+
+1. **来源与参考是否对公众显示。** 详情页目前显示「书目来源」和「内容参考」两行。后期考虑隐藏这两行，只留在 `books.json` 里供维护与复核。隐藏前要确认：家长仍能判断版本（ISBN/出版社/版次在正文里保留），且不影响「可追溯」这个初衷。
 
 ## 文档入口
 
