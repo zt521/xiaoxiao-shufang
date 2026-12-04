@@ -1,5 +1,8 @@
 __pycache__/
 *.pyc
+
+# Cloudflare Workers Builds 的静态资源暂存目录
+dist/
 .DS_Store
 Thumbs.db
 .vscode/
