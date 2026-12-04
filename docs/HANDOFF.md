@@ -32,7 +32,7 @@
 | 四平台首轮采集 | 已完成 | 原始 192 正文 / 836 评论 |
 | 过滤后数据 | 已完成 | 180 正文 / 806 评论 |
 | 候选书目 | 162 个 | 原始采集状态保持历史needs_review；最终决策为78通过、7合并、22排除、55补证归档 |
-| 人工审核队列 | A0–A3全部决策 | v14工作簿已回填A0 12 + A1 63 + A2 75 + A3 12（6通过/6归档）；v13保留为上一版快照；无待审核 |
+| 人工审核队列 | A0–A3全部决策 | v15工作簿已回填A0 12 + A1 63 + A2 75 + A3 12（6通过/6归档）；v14保留为上一版快照；无待审核 |
 | 免费部署 | 文档就绪 | Cloudflare Pages / GitHub Pages |
 | 小程序 | 未开发 | 仅架构规划 |
 | Android | 未开发 | 建议先 PWA / TWA |
@@ -44,7 +44,7 @@
 
 - 项目目录：`G:\apk\小小书架`
 - Git 分支：`main`
-- 当前仓库：本地 Git，尚未配置远程仓库
+- 当前仓库：本地 Git，远程已配置为 https://github.com/zt521/xiaoxiao-shufang（2026-12-04 首次推送，main 已同步）
 - 最近提交：
   - `1289575` Add Tieba crawl and four-platform review pipeline
   - `2bf22d3` Add Bilibili crawl and three-platform summary
@@ -266,9 +266,9 @@ python scripts/process_mediacrawler.py
 
 - `data/review/mediacrawler_candidates.json`
 - `data/review/mediacrawler_report.md`
-- `data/review/manual_review_2026-12-03_v14_public.xlsx`：当前公开仓库版主工作簿，已移除平台 Evidence 表
-- `data/review/manual_review_2026-12-03_v14.csv`：同结构导出
-- `data/review/manual_review_2026-12-03_v14.xlsx`：当前本地证据副本，含 Evidence 与 External Audit 表，已被 `.gitignore` 排除
+- `data/review/manual_review_2026-12-03_v15_public.xlsx`：当前公开仓库版主工作簿，已移除平台 Evidence 表
+- `data/review/manual_review_2026-12-03_v15.csv`：同结构导出
+- `data/review/manual_review_2026-12-03_v15.xlsx`：当前本地证据副本，含 Evidence 与 External Audit 表，已被 `.gitignore` 排除
 - `data/review/manual_review_2026-12-03_v13.xlsx`、`v13.csv`、`v13_public.xlsx`：上一版快照，保留不覆盖
 - `data/review/manual_review_2026-12-03_v7_public.xlsx`、`v7.xlsx`、`v7.csv`：上一版快照，保留不覆盖
 - `data/review/manual_review_2026-12-03_v6_public.xlsx`、`v6.xlsx`、`v6.csv`：更早快照，保留不覆盖
@@ -360,7 +360,7 @@ python scripts/process_mediacrawler.py
 - 是否存在明显负面体验
 - 是否为原创/AI/自制内容
 
-审核工作簿：`data/review/manual_review_2026-12-03_v14.xlsx`。`A0`–`A3` 共162条已形成决策；A3的12条中6条单册入库（5条为2026-12-04重开补证后新增）、6条补证归档。外部复验第1–4组共91条修正已回填（见 `external_audit_group1_applied.json`、`external_audit_group2_applied.json`、`external_audit_group3_applied.json`、`external_audit_group4_applied.json`），其余5条（A3五本）书目身份仍只有书店页与馆藏编目，但已于 2026-12-04 做过平台内容复核（`a3_platform_content.json`：摘要按抖音/小红书的整本朗读与讲解重写，两条以上互证才写；平台内容不作书目证据）。下一步只针对归档和pending补证；候选的 `source_urls` 是 B 层平台线索，不能直接当书目权威。
+审核工作簿：`data/review/manual_review_2026-12-03_v15.xlsx`。`A0`–`A3` 共162条已形成决策；A3的12条中6条单册入库（5条为2026-12-04重开补证后新增）、6条补证归档。外部复验第1–4组共91条修正已回填（见 `external_audit_group1_applied.json`、`external_audit_group2_applied.json`、`external_audit_group3_applied.json`、`external_audit_group4_applied.json`），其余5条（A3五本）书目身份仍只有书店页与馆藏编目，但已于 2026-12-04 做过平台内容复核（`a3_platform_content.json`：摘要按抖音/小红书的整本朗读与讲解重写，两条以上互证才写；平台内容不作书目证据）。下一步只针对归档和pending补证；候选的 `source_urls` 是 B 层平台线索，不能直接当书目权威。
 
 ---
 
@@ -384,7 +384,7 @@ GitHub Pages：
 
 ### 12.3 部署前必须提供
 
-- [ ] Git 远程仓库地址
+- [x] Git 远程仓库地址：https://github.com/zt521/xiaoxiao-shufang
 - [ ] Cloudflare / GitHub 账号
 - [ ] 域名注册商账号
 - [ ] DNS 管理权限
@@ -516,7 +516,7 @@ python scripts/build_data.py
 - [x] 全库96条本地最终复核通过；92条公开数据与台账一致；外部逐本重验只覆盖 External Audit 列出的部分
 - [ ] 已从 `A3` 继续剩余常规候选审核
 - [ ] 已检查四个平台登录态
-- [ ] 已配置 Git 远程仓库
+- [x] 已配置 Git 远程仓库（main 已推送）
 - [ ] 已配置静态托管
 - [ ] 已绑定域名
 - [ ] 已确认书封授权
