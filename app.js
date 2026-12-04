@@ -70,7 +70,7 @@
       if (state.category !== "all" && !book.categories?.includes(state.category)) return false;
       if (state.favoritesOnly && !favorites.has(book.id)) return false;
       if (!query) return true;
-      return [book.title, book.original_title, book.author, book.summary, ...(book.tags || []), ...(book.categories || [])]
+      return [book.title, book.original_title, book.author, book.summary, ...(book.aliases || []), ...(book.tags || []), ...(book.categories || [])]
         .join(" ").toLocaleLowerCase("zh-CN").includes(query);
     });
   }

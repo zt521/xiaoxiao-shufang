@@ -19,8 +19,8 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "review" / "mediacrawler_candidates.json"
-OUT_XLSX = ROOT / "data" / "review" / "manual_review_2026-12-03_v5.xlsx"
-OUT_CSV = ROOT / "data" / "review" / "manual_review_2026-12-03_v5.csv"
+OUT_XLSX = ROOT / "data" / "review" / "manual_review_2026-12-03_v6.xlsx"
+OUT_CSV = ROOT / "data" / "review" / "manual_review_2026-12-03_v6.csv"
 TODAY = "2026-12-04"
 
 PRIORITY_8 = {
@@ -393,7 +393,7 @@ A3_DECISIONS_PATH = ROOT / "data" / "review" / "a3_decisions.json"
 A3_DECISIONS = json.loads(A3_DECISIONS_PATH.read_text(encoding="utf-8")) if A3_DECISIONS_PATH.exists() else {}
 
 
-def decision_for(candidate: dict) -> tuple[str, ...]:
+def raw_decision_for(candidate: dict) -> tuple[str, ...]:
     if candidate["candidate_id"] in A0_DECISIONS:
         return A0_DECISIONS[candidate["candidate_id"]]
     if candidate["candidate_id"] in A3_DECISIONS:
@@ -409,6 +409,41 @@ def decision_for(candidate: dict) -> tuple[str, ...]:
     if candidate["tier"] == "A1":
         return ("已归档", "补充资料", "", "", "", "", "", "需补A层书目与具体版本", "未核对", A1_DEFER_NOTES.get(title, "需补具体分册、版本与书目来源。"))
     return ("待审核", "待审核", "", "", "", "", "", "", "未核对", "")
+
+
+
+LIBRARY_CURRENT = {b["id"]: b for b in json.loads((ROOT / "data" / "books.json").read_text(encoding="utf-8"))["books"]}
+
+
+def load_external_audits() -> list[dict]:
+    """Merge whatever external-audit groups exist; the final file wins on duplicate ids."""
+    merged: dict[str, dict] = {}
+    paths = sorted((ROOT / "data" / "review").glob("external_audit_group*.json"))
+    final = ROOT / "data" / "review" / "external_audit_final.json"
+    if final.exists():
+        paths.append(final)
+    for path in paths:
+        payload = json.loads(path.read_text(encoding="utf-8-sig"))
+        for record in payload.get("records", []):
+            merged[record["id"]] = record
+    return [merged[key] for key in sorted(merged)]
+
+
+EXTERNAL_RECORDS = load_external_audits()
+
+
+def decision_for(candidate: dict) -> tuple[str, ...]:
+    """Keep decision identity, but project current verified library fields."""
+    result = raw_decision_for(candidate)
+    target = LIBRARY_CURRENT.get(result[2])
+    if target and result[1] in ("通过", "合并"):
+        if target["review_status"] != "approved":
+            return ("已归档", "补充资料", "", "", "", "", "未确认", result[7], "未核对", "关联书目本轮外核尚有未解冲突，暂不公开。 " + target.get("notes", ""))
+        return (result[0], result[1], result[2], target.get("edition", result[3]), target["isbn"], target.get("translator", ""),
+                f"编辑建议{target['age_min']}–{target['age_max']}岁", 
+                result[7] + "；" + "; ".join(target["source_urls"]), result[8],
+                result[9] + "；当前书库注记：" + target.get("notes", ""))
+    return result
 
 
 def style_sheet(sheet, widths: dict[int, float], freeze: str = "A2") -> None:
@@ -475,7 +510,7 @@ def main() -> None:
     guide = workbook.active
     guide.title = "使用说明"
     guide_rows = [
-        ["小小书架 · 162 候选人工审核工作簿", "v5：A0–A3全部决策；v1–v4保留"],
+        ["小小书架 · 162 候选人工审核工作簿", "v6：恢复外部检索后复核；v1–v5保留"],
         ["生成日期", datetime.now().astimezone().isoformat(timespec="seconds")],
         ["数据来源", "data/review/mediacrawler_candidates.json"],
         ["候选总数", len(candidates)],
@@ -497,10 +532,11 @@ def main() -> None:
         ["A0回填", "10条定版回填（4新增+6合并），2条归档待后续。"],
         ["A1回填", "63条：10条单册入库；20条排除；33条拆册/合并/补证归档。"],
         ["A2回填", "75条：58条单册入库；1条合并；2条排除；14条补证归档。"],
-        ["A3回填", "12条：1条单册入库；11条证据不足归档补充资料。"],
+        ["A3回填", f"12条：{sum(decision_for(r)[1]=='通过' for r in enriched if r['tier']=='A3')}条单册入库；其余已说明缺项归档。"],
         ["库状态", f"{len(library)}条书目记录：{sum(b['review_status']=='approved' for b in library)} approved、{sum(b['review_status']=='pending' for b in library)} pending；pending不进入books.js。"],
         ["证据等级", "A=算术校验/官网；B=可靠书目页；B-=单一可靠来源；搜索摘要不作事实。"], 
-        ["证据边界", "Evidence 工作表含 B 层平台片段，仅用于本地人工复核；公开仓库或公开报告不要复制这些片段。"],
+        ["证据边界", "Evidence 工作表含 B 层平台片段，仅用于本地人工复核；公开仓库或公开报告不要复制这些片段。外部复核支持的字段见 External Audit，不将partial当完整版权页核实。"],
+        ["外部复核覆盖", f"External Audit 共 {len(EXTERNAL_RECORDS)} 条（已合并的 group 文件），对应全库 {len(library)} 条；未覆盖书目只保留本地一致性结论，不冒充外部重验。"],
         ["", ""],
         ["工作表", "Review Queue=全部候选；Cross-platform=6个跨平台候选；Priority 8=交接优先书目；Existing Matches=现有书库匹配；Research Leads=11条核查线索；Risk Triage=风险动作；Library Changes=现有书库修复与新增；Evidence=本地采集证据。"],
     ]
@@ -643,12 +679,22 @@ def main() -> None:
         {1: 28, 2: 30, 3: 18, 4: 38, 5: 45, 6: 60, 7: 110, 8: 34},
     )
 
+    external_records = EXTERNAL_RECORDS
+    external = workbook.create_sheet("External Audit")
+    external.append(["id", "title", "library_status", "external_status", "checked_fields", "actual_source_urls", "evidence", "unresolved_fields"])
+    for record in external_records:
+        book = library_by_id.get(record["id"], {})
+        external.append([record["id"], book.get("title", ""), book.get("review_status", ""), record.get("status", ""),
+                         "; ".join(record.get("checked_fields", [])), "; ".join(record.get("actual_source_urls", [])),
+                         record.get("evidence", ""), "; ".join(record.get("unresolved_fields", []))])
+    style_sheet(external, {1: 30, 2: 30, 3: 16, 4: 20, 5: 40, 6: 75, 7: 85, 8: 45})
+
     workbook.save(OUT_XLSX)
 
     # Reopen and verify the deliverable rather than trusting the write.
     check = Workbook()
     check = __import__("openpyxl").load_workbook(OUT_XLSX, read_only=True, data_only=False)
-    assert check.sheetnames == ["使用说明", "Review Queue", "Cross-platform", "Priority 8", "Existing Matches", "Library Changes", "Research Leads", "Risk Triage", "Evidence"]
+    assert check.sheetnames == ["使用说明", "Review Queue", "Cross-platform", "Priority 8", "Existing Matches", "Library Changes", "Research Leads", "Risk Triage", "Evidence", "External Audit"]
     assert check["Review Queue"].max_row == 163
     assert check["Review Queue"].max_column == 34
     assert check["Cross-platform"].max_row == 7

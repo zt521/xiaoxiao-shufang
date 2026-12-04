@@ -47,8 +47,11 @@ python scripts/build_data.py
 | `published_year` | integer | 是 | 出版年，未知写 0 |
 | `source_type` | string | 是 | `editorial_seed`、`cross_platform_review`、`a1_review`、`a2_review`、`a3_review`等已审核来源 |
 | `source_urls` | string[] | 是 | 书目核对来源；approved 至少一条 |
-| `edition` | string | 否 | 版次、装帧、丛书或套装册数 |
+| `edition` | string | 否 | 版次、装帧、丛书或套装册数；未核实的版次序号不写入，只在文字里注明来源 |
 | `volumes` | string[] | 否 | 仅套书使用，按阅读顺序列出分册 |
+| `aliases` | string[] | 否 | 检索别名，例如候选平台写的“农场里面谁在吵”；同时进入搜索关键词 |
+| `evidence_scope` | string | 否 | 该书实际核到的范围（书目层/作品层/是否逐页），用于区分编目核验与内容来源 |
+| `unresolved_fields` | string[] | 否 | 仍未取得的字段，公开页面不展示，供后续补证 |
 | `notes` | string | 否 | 版本冲突、来源边界与未确认项 |
 | `review_status` | string | 是 | 仅 `approved` 会公开 |
 | `featured` | boolean | 是 | 是否重点推荐 |
@@ -108,7 +111,7 @@ python scripts/build_data.py
 
 ## 7. 校验与回滚
 
-最终台账联动复核可运行 `python scripts/audit_final_library.py`；它校验162条决策关联及公开数据，不代替外部书目核查。
+最终台账联动复核可运行 `python scripts/audit_final_library.py`；它以 v6 工作簿为当前快照、v5 为上一版对照，校验162条决策关联及公开数据，不代替外部书目核查。工作簿脚本需要 `openpyxl`（`python -m pip install openpyxl`）。
 
 ```powershell
 python scripts/build_data.py

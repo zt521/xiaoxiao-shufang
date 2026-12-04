@@ -3383,6 +3383,234 @@
       "added_at": "2026-12-04",
       "edition": "2007 简体中文第1版；启发精选世界优秀畅销绘本；单册",
       "notes": "A3 定版：Open Library OL27120705M 收录SFPL MARC编目，明确Text in simplified Chinese、出版社、ISBN及文/图/翻译。作者绘者保留原文英文名，中文译名拼写未见版权页；月份、装帧不猜填。5–6岁为编辑判断，不冒充出版方官方年龄；封面无授权，标题占位。"
+    },
+    {
+      "id": "a3-farm-sounds",
+      "title": "农场里边谁在吵",
+      "aliases": [
+        "农场里面谁在吵"
+      ],
+      "original_title": "",
+      "author": "英国尤斯伯恩出版公司",
+      "illustrator": "",
+      "translator": "容墨",
+      "publisher": "接力出版社",
+      "published_year": 2019,
+      "isbn": "9787544857796",
+      "edition": "2019-01 简体中文；奇妙发声书；精装14页单册；出版社商品记录版次1/印次1，非版权页核实",
+      "age_min": 1,
+      "age_max": 2,
+      "categories": [
+        "认知",
+        "互动"
+      ],
+      "tags": [
+        "农场动物",
+        "叫声",
+        "发声书"
+      ],
+      "summary": "公鸡、小猪、小羊、鸭子等农场动物有各自的活动与叫声。书把动物画面和声音放在一起，让孩子一边听、一边认识农场里的伙伴。",
+      "why_read": "适合喜欢模仿动物叫声的孩子，让认知与声音游戏相连。共读不必一次认全动物，也不以记住名称或准确模仿为目标。",
+      "reading_tip": "先看一只动物，再听或模仿它的叫声，给孩子留出回应的时间。由成人检查发声装置并陪同使用，电池仓和可拆小件不交给孩子操作。",
+      "minutes": 4,
+      "difficulty": "陪读",
+      "source_urls": [
+        "https://www.jielibj.com/book_3796.html"
+      ],
+      "notes": "接力出版社单册详情支持正题名、机构作者、容墨译、2019-01-01、ISBN及第1版。原候选‘里面’为检索别名，正题名用‘里边’。绘者未单列，原文题名与个人原版责任者未映射，留空；不猜按钮数、电池型号或安全认证。1–2岁及分钟数为项目编辑建议，非官方适龄。封面使用标题占位，未取得图像授权。",
+      "cover_url": "",
+      "review_status": "approved",
+      "featured": false,
+      "added_at": "2026-12-04",
+      "source_type": "a3_review",
+      "evidence_scope": "出版社单册书目与简介；未见版权页或实物安全说明",
+      "unresolved_fields": [
+        "独立绘者",
+        "原文题名",
+        "实物安全说明"
+      ]
+    },
+    {
+      "id": "a3-i-like-myself",
+      "title": "我就是喜欢我",
+      "original_title": "",
+      "author": "马克斯·维尔修思",
+      "illustrator": "马克斯·维尔修思",
+      "translator": "彭懿、杨玲玲",
+      "publisher": "湖南少年儿童出版社",
+      "published_year": 2018,
+      "isbn": "9787556207121",
+      "edition": "2018-11 简体中文平装单册；青蛙弗洛格的成长故事；数字版次及印次未核",
+      "age_min": 3,
+      "age_max": 4,
+      "categories": [
+        "情绪",
+        "成长"
+      ],
+      "tags": [
+        "自我认识",
+        "弗洛格",
+        "自信"
+      ],
+      "summary": "弗洛格羡慕朋友们的本领，尝试模仿却失败，后来重新发现自己的特点与长处。这是一个围绕自我认识展开的青蛙故事。",
+      "why_read": "借角色间不同的本领，和孩子谈谈自己的喜好与特点。重点不是比较谁更厉害，也不把模仿失败当作孩子必须放弃尝试的理由。",
+      "reading_tip": "问孩子喜欢弗洛格的哪个特点，再各说一件自己喜欢做的事。如果孩子暂时想不到，家长可以描述观察到的小事，不急着要求孩子说‘我很棒’。",
+      "minutes": 7,
+      "difficulty": "共读",
+      "source_urls": [
+        "https://www.sanmin.com.tw/product/index/007942936",
+        "https://www.hongniba.com.cn/bookclub/bookinfo.jsp?bookid=30016980&module=search",
+        "https://www.sanmin.com.tw/product/index/001307547",
+        "https://www.sanmin.com.tw/product/index/012069795"
+      ],
+      "notes": "三民2018单册页与红泥巴逐册ISBN支持所选书目；文图同人为系列责任说明。数字版次及印次未知，不写第1版。简介只采用2023异版中明确此作品的宽泛故事信息，属于作品级参考，未亲见2018内文，未证明两版文字或删改一致。2006亦青译、2009套装ISBN和2023浙江套装出版字段均不移入本册。原平台只用来解题名身份，不作出版证据。3–4岁与分钟数为编辑建议；封面占位。",
+      "cover_url": "",
+      "review_status": "approved",
+      "featured": false,
+      "added_at": "2026-12-04",
+      "source_type": "a3_review",
+      "evidence_scope": "2018单册书目锁定；内容为2023异版中的作品级参考，不是2018逐页审读",
+      "unresolved_fields": [
+        "2018数字版次及印次",
+        "2018同版详细内文",
+        "原文题名"
+      ]
+    },
+    {
+      "id": "a3-i-am-a-cat",
+      "title": "我是一只猫",
+      "original_title": "I Am a Cat",
+      "author": "加利亚·伯恩斯坦",
+      "illustrator": "加利亚·伯恩斯坦",
+      "translator": "孙淇",
+      "publisher": "花山文艺出版社",
+      "published_year": 2021,
+      "isbn": "9787551155960",
+      "edition": "2021 简体中文；精装单册；三民书目标一版，非版权页核实；月日、页数、印次未核",
+      "age_min": 4,
+      "age_max": 5,
+      "categories": [
+        "认知",
+        "成长"
+      ],
+      "tags": [
+        "猫科动物",
+        "共同点",
+        "自我认识"
+      ],
+      "summary": "家猫西蒙认为自己也是猫家族的成员，大型猫科动物却不相信。西蒙指出大家在尾巴、牙齿、爪子和眼睛上的共同特征，让它们看到小小的家猫也属于这个家族。",
+      "why_read": "把观察动物特征和讨论共同点放在同一个故事里。孩子可以看见体型与外表不同，并不意味着彼此完全没有联系。",
+      "reading_tip": "一起找出两只猫科动物相同和不同的地方，再谈谈西蒙怎样表达自己的看法。不把故事变成要求孩子接受身体或性格比较的测试。",
+      "minutes": 8,
+      "difficulty": "共读",
+      "source_urls": [
+        "https://www.sanmin.com.tw/product/index/009495857",
+        "https://www.chinesebookonline.com/store/product/82915/我是一只猫_简体.html",
+        "https://www.cite.com.my/product_info.php?products_id=1129913",
+        "https://thebrightagency.com/us/case-studies/i-am-a-cat-by-galia-bernstein-behind-the-book"
+      ],
+      "notes": "三家正规书店同ISBN支持简体题名、作者、出版社和2021年；孙淇译及一版由三民支持。三个页面月日不一致，仅采用共同年份，不猜印次和页数。原作作者绘者身份由经纪机构正文辅助，原作2018年不移入简体字段；被放弃的体能任务早期结尾不写入摘要。未见中文版权页或整本内页。4–5岁及分钟数为编辑建议；封面占位。",
+      "cover_url": "",
+      "review_status": "approved",
+      "featured": false,
+      "added_at": "2026-12-04",
+      "source_type": "a3_review",
+      "evidence_scope": "中文具体版本书目与简介；原作责任角色辅助；非逐页内文",
+      "unresolved_fields": [
+        "出版月日冲突",
+        "印次",
+        "页数"
+      ]
+    },
+    {
+      "id": "a3-my-lucky-day",
+      "title": "我的幸运一天",
+      "original_title": "My Lucky Day",
+      "author": "庆子·凯萨兹",
+      "illustrator": "庆子·凯萨兹",
+      "translator": "吴小红",
+      "publisher": "江苏少年儿童出版社",
+      "published_year": 2016,
+      "isbn": "9787534640117",
+      "edition": "2016-05 简体中文商品记录；精装28页单册；数字版次及印次未规范核实",
+      "age_min": 4,
+      "age_max": 5,
+      "categories": [
+        "幽默",
+        "思考"
+      ],
+      "tags": [
+        "小猪",
+        "狐狸",
+        "反转"
+      ],
+      "summary": "一只小猪来到狐狸门口，狐狸以为晚餐送上门。小猪提出先洗澡、吃饱、按摩等要求，让狐狸忙着准备；故事用反转呈现真正幸运的是谁。",
+      "why_read": "角色的期待与故事结果并不相同，适合一起猜一猜下一步。讨论人物如何改变局面，但不把童话中的狐狸当作现实危险应对示范。",
+      "reading_tip": "每到小猪提出要求时停一下，请孩子猜狐狸会怎么做。读完再回看题名，谈谈谁觉得自己幸运；现实遇到危险应先离开并向可信成人求助，不模仿角色接近危险。",
+      "minutes": 8,
+      "difficulty": "共读",
+      "source_urls": [
+        "https://item.xhsd.com/items/110000102529993",
+        "https://www.chinesebookonline.com/store/product/69792/我的幸运一天_简体.html",
+        "https://www.penguinrandomhouse.com/books/286812/my-lucky-day-by-keiko-kasza-illustrated-by-keiko-kasza/"
+      ],
+      "notes": "新华和采风支持所选2016商品的ISBN、文图译者、出版社和精装单册。新华原字段为‘出次2’，尚无版权页规范版次，edition_number留空，不宣称2016二版；其‘首版时间2016’不当中文译本或作品首次出版年。三民同ISBN2023二版为另商品日期，不反推2016印次。中文页确认狐狸小猪反转，洗澡吃饱按摩细节参考原作出版社，未亲见2016逐字译文。4–5岁及分钟数为编辑建议；封面占位。",
+      "cover_url": "",
+      "review_status": "approved",
+      "featured": false,
+      "added_at": "2026-12-04",
+      "source_type": "a3_review",
+      "evidence_scope": "2016中文具体商品身份；原作简介辅助细节；出次2未规范化为版次",
+      "unresolved_fields": [
+        "数字版次及印次",
+        "2016版权页与逐字译文"
+      ]
+    },
+    {
+      "id": "a3-where-is-my-tooth",
+      "title": "我的牙去哪了",
+      "original_title": "",
+      "author": "郭振媛",
+      "illustrator": "朱成梁",
+      "translator": "",
+      "publisher": "安徽少年儿童出版社",
+      "published_year": 2024,
+      "isbn": "9787570720286",
+      "edition": "2024-01 简体中文原创；时代原创图画书；精装单册；版次及印次未核",
+      "age_min": 5,
+      "age_max": 6,
+      "categories": [
+        "认知",
+        "成长"
+      ],
+      "tags": [
+        "换牙",
+        "身体",
+        "小兔"
+      ],
+      "summary": "小白兔皮皮发现少了一颗牙，向森林里的动物询问并寻找牙齿。不同动物的牙齿在一问一答中呈现，故事围绕掉牙、换牙的好奇与不安展开。",
+      "why_read": "给开始关心牙齿变化的孩子一个谈论身体的入口。共读可以听听孩子的好奇和担心，不需要用故事替代真实的口腔保健知识。",
+      "reading_tip": "问孩子发现牙齿变化时想知道什么，并区分动物童话和人的乳牙更换。牙齿不适向家长和牙医求助，不按故事里的‘种牙’设想操作，也不自行拔牙。",
+      "minutes": 8,
+      "difficulty": "共读",
+      "source_urls": [
+        "https://www.nationalreading.gov.cn/hstj/seyd/202405/t20240527_849752.html",
+        "http://www.tsxcfw.com/bookshow.asp?id=2833454",
+        "https://www.cbbr.com.cn/contents/464/90262.html",
+        "https://m.bookdao.com/book.aspx?bookid=4340657"
+      ],
+      "notes": "全民阅读网推荐、馆配单册详情及出版传媒商报书讯成套支持郭振媛文、朱成梁图、安徽少儿、2024-01及ISBN。系中国原创，译者不适用；版次、印次与页数未知，不写第1版。馆配营销标题添‘儿’，正题名依正式推荐与书讯用‘我的牙去哪了’。内容来自正式简介，不冒称整本审读。5–6岁为项目编辑区间（不是把商家3–6岁当官方认证），分钟数为编辑建议；封面占位。",
+      "cover_url": "",
+      "review_status": "approved",
+      "featured": false,
+      "added_at": "2026-12-04",
+      "source_type": "a3_review",
+      "evidence_scope": "正式推荐、行业书讯及具体单册详情；未见整本内页",
+      "unresolved_fields": [
+        "数字版次",
+        "印次",
+        "页数"
+      ]
     }
   ]
 }

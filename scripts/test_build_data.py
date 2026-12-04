@@ -33,7 +33,23 @@ class BuildDataTests(unittest.TestCase):
         approved = [book for book in books if book["review_status"] == "approved"]
         pending = {book["id"] for book in books if book["review_status"] == "pending"}
         self.assertEqual(pending, {"baby-touch-peekaboo", "pat-the-bunny", "where-is-baby-bear", "who-is-hiding", "pu-pu-pu", "frog-and-toad"})
-        self.assertEqual(len(approved), 85)
+        self.assertEqual(len(approved), 90)
+        reopened = {
+            "a3-farm-sounds": "9787544857796",
+            "a3-i-like-myself": "9787556207121",
+            "a3-i-am-a-cat": "9787551155960",
+            "a3-my-lucky-day": "9787534640117",
+            "a3-where-is-my-tooth": "9787570720286",
+        }
+        by_id = {book["id"]: book for book in approved}
+        for book_id, isbn in reopened.items():
+            self.assertIn(book_id, by_id)
+            self.assertEqual(by_id[book_id]["isbn"], isbn)
+            self.assertTrue(by_id[book_id]["evidence_scope"])
+            self.assertIsInstance(by_id[book_id]["unresolved_fields"], list)
+            self.assertNotIn("edition_number", by_id[book_id])
+        self.assertEqual(by_id["a3-farm-sounds"]["title"], "农场里边谁在吵")
+        self.assertEqual(by_id["a3-farm-sounds"]["aliases"], ["农场里面谁在吵"])
         a3 = next(book for book in approved if book["id"] == "a3-ol27120705m")
         self.assertEqual(a3["isbn"], "9787543464612")
         self.assertEqual(a3["published_year"], 2007)
