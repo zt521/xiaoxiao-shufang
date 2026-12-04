@@ -4,8 +4,8 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "data" / "review" / "manual_review_2026-12-03_v12.xlsx"
-TARGET = ROOT / "data" / "review" / "manual_review_2026-12-03_v12_public.xlsx"
+SOURCE = ROOT / "data" / "review" / "manual_review_2026-12-03_v13.xlsx"
+TARGET = ROOT / "data" / "review" / "manual_review_2026-12-03_v13_public.xlsx"
 
 workbook = load_workbook(SOURCE)
 if "Evidence" in workbook.sheetnames:

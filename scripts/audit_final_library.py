@@ -13,10 +13,10 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "data" / "review"
-CURRENT = R / "manual_review_2026-12-03_v12.xlsx"
-PREVIOUS = R / "manual_review_2026-12-03_v11.xlsx"
-PUBLIC = R / "manual_review_2026-12-03_v12_public.xlsx"
-CURRENT_CSV = R / "manual_review_2026-12-03_v12.csv"
+CURRENT = R / "manual_review_2026-12-03_v13.xlsx"
+PREVIOUS = R / "manual_review_2026-12-03_v12.xlsx"
+PUBLIC = R / "manual_review_2026-12-03_v13_public.xlsx"
+CURRENT_CSV = R / "manual_review_2026-12-03_v13.csv"
 REOPENED = {
     "a3-farm-sounds",
     "a3-i-like-myself",
@@ -90,8 +90,8 @@ def main():
     payload = json.loads(bundle[len("window.LITTLE_SHELF_BOOKS = "):-2])
     assert payload == approved
 
-    assert len(books) == 96 and len(approved) == 92
-    assert sum(book["review_status"] == "pending" for book in books) == 4
+    assert len(books) == 96 and len(approved) == 94
+    assert sum(book["review_status"] == "pending" for book in books) == 1
     assert len({book["isbn"] for book in books if book["isbn"]}) == sum(bool(book["isbn"]) for book in books)
 
     external_ids = set()
@@ -133,7 +133,7 @@ def main():
     stats = {
         "library_total": len(books),
         "approved": len(approved),
-        "pending": 4,
+        "pending": 1,
         "candidates": len(queue),
         "decisions": dict(collections.Counter(row["decision"] for row in queue)),
         "tier_decisions": {

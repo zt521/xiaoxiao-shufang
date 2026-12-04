@@ -32,8 +32,8 @@ class BuildDataTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         approved = [book for book in books if book["review_status"] == "approved"]
         pending = {book["id"] for book in books if book["review_status"] == "pending"}
-        self.assertEqual(pending, {"baby-touch-peekaboo", "pat-the-bunny", "where-is-baby-bear", "frog-and-toad"})
-        self.assertEqual(len(approved), 92)
+        self.assertEqual(pending, {"baby-touch-peekaboo"})
+        self.assertEqual(len(approved), 94)
         reopened = {
             "a3-farm-sounds": "9787544857796",
             "a3-i-like-myself": "9787556207121",
@@ -64,7 +64,11 @@ class BuildDataTests(unittest.TestCase):
         self.assertEqual(by_id["beng-beng-beng"]["original_title"], "ぴょーん")
         self.assertEqual(by_id["grandfather-has-a-plan"]["original_title"], "Something from Nothing")
         all_by_id = {book["id"]: book for book in books}
-        self.assertEqual(all_by_id["frog-and-toad"]["original_title"], "Frog and Toad Are Friends")
+        self.assertEqual(all_by_id["frog-and-toad"]["original_title"], "Frog and Toad")
+        self.assertEqual(len(all_by_id["frog-and-toad"]["volumes"]), 4)
+        self.assertEqual(all_by_id["frog-and-toad"]["isbn"], "9787533260897")
+        self.assertEqual(all_by_id["pat-the-bunny"]["publisher"], "Golden Books")
+        self.assertEqual(all_by_id["where-is-baby-bear"]["review_status"], "rejected")
         self.assertNotIn("纸板书", all_by_id["where-is-baby-bear"]["tags"])
         # Group-2 external audit: filled years, institution translator, visible edition wording.
         self.assertEqual(all_by_id["a2-36242679"]["published_year"], 2023)
@@ -73,7 +77,7 @@ class BuildDataTests(unittest.TestCase):
         self.assertEqual(all_by_id["a2-10546116"]["translator"], "蒲蒲兰（机构）")
         self.assertEqual(all_by_id["play-together"]["edition"], "2018 平装；信谊宝宝起步走；单册")
         self.assertNotIn("装帧", all_by_id["a2-36242680"]["edition"])
-        self.assertNotIn("精装", all_by_id["a2-6785991"]["edition"])
+        self.assertIn("精装", all_by_id["a2-6785991"]["edition"])
         # Platform read-alouds live in content_sources, never in bibliographic source_urls.
         platform_marks = ("douyin.com", "xiaohongshu.com", "bilibili.com", "baike.baidu.com")
         for book_id in ("a3-farm-sounds", "a3-i-like-myself", "a3-i-am-a-cat", "a3-my-lucky-day", "a3-where-is-my-tooth"):
