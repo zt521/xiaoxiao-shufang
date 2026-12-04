@@ -130,9 +130,11 @@ class BuildDataTests(unittest.TestCase):
         self.assertIn("野兔", all_by_id["a3-i-like-myself"]["summary"])
         self.assertNotIn("模仿失败", all_by_id["a3-i-like-myself"]["why_read"])
         self.assertIn("鬃毛", all_by_id["a3-i-am-a-cat"]["summary"])
-        self.assertIn("我是一只猫", all_by_id["a3-i-am-a-cat"]["summary"])
+        self.assertIn("夜视", all_by_id["a3-i-am-a-cat"]["summary"])
+        self.assertIn("自己也是猫", all_by_id["a3-i-am-a-cat"]["summary"])
         self.assertIn("小甜饼", all_by_id["a3-my-lucky-day"]["summary"])
-        self.assertIn("累昏", all_by_id["a3-my-lucky-day"]["summary"])
+        self.assertIn("误闯", all_by_id["a3-my-lucky-day"]["summary"])
+        self.assertIn("累倒", all_by_id["a3-my-lucky-day"]["summary"])
         self.assertIn("门牙", all_by_id["a3-where-is-my-tooth"]["summary"])
         self.assertIn("新牙", all_by_id["a3-where-is-my-tooth"]["summary"])
         for platform_id in (
