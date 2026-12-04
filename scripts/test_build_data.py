@@ -126,8 +126,8 @@ class BuildDataTests(unittest.TestCase):
         # on Douyin / Xiaohongshu (two or more posts agreeing per plot beat).
         self.assertIn("马厩", all_by_id["a3-farm-sounds"]["summary"])
         self.assertIn("公鸡在篱笆上打鸣", all_by_id["a3-farm-sounds"]["summary"])
-        self.assertIn("怀疑自己", all_by_id["a3-i-like-myself"]["summary"])
-        self.assertNotIn("模仿", all_by_id["a3-i-like-myself"]["summary"])
+        self.assertIn("一无是处", all_by_id["a3-i-like-myself"]["summary"])
+        self.assertIn("野兔", all_by_id["a3-i-like-myself"]["summary"])
         self.assertNotIn("模仿失败", all_by_id["a3-i-like-myself"]["why_read"])
         self.assertIn("鬃毛", all_by_id["a3-i-am-a-cat"]["summary"])
         self.assertIn("我是一只猫", all_by_id["a3-i-am-a-cat"]["summary"])
