@@ -32,8 +32,8 @@ class BuildDataTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         approved = [book for book in books if book["review_status"] == "approved"]
         pending = {book["id"] for book in books if book["review_status"] == "pending"}
-        self.assertEqual(pending, {"baby-touch-peekaboo", "pat-the-bunny", "where-is-baby-bear", "who-is-hiding", "pu-pu-pu", "frog-and-toad"})
-        self.assertEqual(len(approved), 90)
+        self.assertEqual(pending, {"baby-touch-peekaboo", "pat-the-bunny", "where-is-baby-bear", "frog-and-toad"})
+        self.assertEqual(len(approved), 92)
         reopened = {
             "a3-farm-sounds": "9787544857796",
             "a3-i-like-myself": "9787556207121",
@@ -50,12 +50,27 @@ class BuildDataTests(unittest.TestCase):
             self.assertNotIn("edition_number", by_id[book_id])
         self.assertEqual(by_id["a3-farm-sounds"]["title"], "农场里边谁在吵")
         self.assertEqual(by_id["a3-farm-sounds"]["aliases"], ["农场里面谁在吵"])
+        # Group-1 external audit corrections: identity fixes, not cosmetic edits.
+        hiding = by_id["who-is-hiding"]
+        self.assertEqual((hiding["author"], hiding["illustrator"], hiding["translator"]), ("大西悟", "大西悟", "蒲蒲兰"))
+        self.assertEqual((hiding["isbn"], hiding["published_year"]), ("9787539130507", 2005))
+        self.assertEqual(hiding["original_title"], "かくれているのだあれ?")
+        pupu = by_id["pu-pu-pu"]
+        self.assertEqual((pupu["author"], pupu["illustrator"], pupu["translator"]), ("谷川俊太郎", "元永定正", "猿渡静子"))
+        self.assertEqual(pupu["original_title"], "もこもこもこ")
+        self.assertIn("抽象图画", pupu["tags"])
+        self.assertNotIn("无字书", pupu["tags"])
+        self.assertEqual(by_id["frederick"]["original_title"], "Frederick")
+        self.assertEqual(by_id["beng-beng-beng"]["original_title"], "ぴょーん")
+        self.assertEqual(by_id["grandfather-has-a-plan"]["original_title"], "Something from Nothing")
+        all_by_id = {book["id"]: book for book in books}
+        self.assertEqual(all_by_id["frog-and-toad"]["original_title"], "Frog and Toad Are Friends")
+        self.assertNotIn("纸板书", all_by_id["where-is-baby-bear"]["tags"])
         a3 = next(book for book in approved if book["id"] == "a3-ol27120705m")
         self.assertEqual(a3["isbn"], "9787543464612")
         self.assertEqual(a3["published_year"], 2007)
         self.assertEqual(a3["translator"], "方素珍")
         self.assertTrue(all("9780805017908" not in u for book in books for u in book["source_urls"]))
-        self.assertEqual(next(b for b in books if b["id"] == "beng-beng-beng")["original_title"], "")
         cross_ids = {"hug", "guess-how-much-i-love-you", "the-very-hungry-caterpillar", "my-dad", "my-mum", "tales-from-oak-forest"}
         self.assertTrue(cross_ids <= {book["id"] for book in approved})
         oak = next(book for book in approved if book["id"] == "tales-from-oak-forest")

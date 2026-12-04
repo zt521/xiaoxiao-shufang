@@ -1,6 +1,6 @@
 """Exhaustive local integrity checks; not an external bibliographic re-certification.
 
-Reads the current v6 workbook, keeps v5 as the previous snapshot, and never claims a
+Reads the current v7 workbook, keeps v6 as the previous snapshot, and never claims a
 per-book page-by-page reading that did not happen.
 """
 import collections
@@ -13,10 +13,10 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "data" / "review"
-CURRENT = R / "manual_review_2026-12-03_v6.xlsx"
-PREVIOUS = R / "manual_review_2026-12-03_v5.xlsx"
-PUBLIC = R / "manual_review_2026-12-03_v6_public.xlsx"
-CURRENT_CSV = R / "manual_review_2026-12-03_v6.csv"
+CURRENT = R / "manual_review_2026-12-03_v7.xlsx"
+PREVIOUS = R / "manual_review_2026-12-03_v6.xlsx"
+PUBLIC = R / "manual_review_2026-12-03_v7_public.xlsx"
+CURRENT_CSV = R / "manual_review_2026-12-03_v7.csv"
 REOPENED = {
     "a3-farm-sounds",
     "a3-i-like-myself",
@@ -56,15 +56,20 @@ def main():
         else:
             assert not row["library_book_id"]
 
-    # v5 remains the previous snapshot: non-A3 decisions and ids must be untouched.
+    # v6 remains the previous snapshot. Non-A3 decisions must not move, except for the
+    # two books the group-1 external audit promoted from pending to approved.
+    promoted = {"who-is-hiding", "pu-pu-pu"}
     previous_workbook, _, previous_rows = read_queue(PREVIOUS)
     previous = {row["candidate_id"]: row for row in previous_rows}
-    assert all(
-        row["decision"] == previous[row["candidate_id"]]["decision"]
-        and row["library_book_id"] == previous[row["candidate_id"]]["library_book_id"]
-        for row in queue
-        if row["tier"] != "A3"
-    )
+    for row in queue:
+        if row["tier"] == "A3":
+            continue
+        prior = previous[row["candidate_id"]]
+        if prior["library_book_id"] in promoted:
+            assert row["decision"] in ("通过", "合并") and row["library_book_id"] == prior["library_book_id"]
+            continue
+        assert row["decision"] == prior["decision"]
+        assert row["library_book_id"] == prior["library_book_id"]
     assert previous["mc-三只小猪的真实故事"]["decision"] == "通过"
     previous_workbook.close()
     workbook.close()
@@ -85,8 +90,8 @@ def main():
     payload = json.loads(bundle[len("window.LITTLE_SHELF_BOOKS = "):-2])
     assert payload == approved
 
-    assert len(books) == 96 and len(approved) == 90
-    assert sum(book["review_status"] == "pending" for book in books) == 6
+    assert len(books) == 96 and len(approved) == 92
+    assert sum(book["review_status"] == "pending" for book in books) == 4
     assert len({book["isbn"] for book in books if book["isbn"]}) == sum(bool(book["isbn"]) for book in books)
 
     external_ids = set()
@@ -128,7 +133,7 @@ def main():
     stats = {
         "library_total": len(books),
         "approved": len(approved),
-        "pending": 6,
+        "pending": 4,
         "candidates": len(queue),
         "decisions": dict(collections.Counter(row["decision"] for row in queue)),
         "tier_decisions": {

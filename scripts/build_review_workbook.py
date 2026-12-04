@@ -19,8 +19,8 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "review" / "mediacrawler_candidates.json"
-OUT_XLSX = ROOT / "data" / "review" / "manual_review_2026-12-03_v6.xlsx"
-OUT_CSV = ROOT / "data" / "review" / "manual_review_2026-12-03_v6.csv"
+OUT_XLSX = ROOT / "data" / "review" / "manual_review_2026-12-03_v7.xlsx"
+OUT_CSV = ROOT / "data" / "review" / "manual_review_2026-12-03_v7.csv"
 TODAY = "2026-12-04"
 
 PRIORITY_8 = {
@@ -431,6 +431,13 @@ def load_external_audits() -> list[dict]:
 
 EXTERNAL_RECORDS = load_external_audits()
 
+APPLIED_PATH = ROOT / "data" / "review" / "external_audit_group1_applied.json"
+APPLIED_FIELDS = (
+    {record["id"]: sorted(record["fields"]) for record in json.loads(APPLIED_PATH.read_text(encoding="utf-8"))["records"]}
+    if APPLIED_PATH.exists()
+    else {}
+)
+
 
 def decision_for(candidate: dict) -> tuple[str, ...]:
     """Keep decision identity, but project current verified library fields."""
@@ -510,7 +517,7 @@ def main() -> None:
     guide = workbook.active
     guide.title = "使用说明"
     guide_rows = [
-        ["小小书架 · 162 候选人工审核工作簿", "v6：恢复外部检索后复核；v1–v5保留"],
+        ["小小书架 · 162 候选人工审核工作簿", "v7：第1组外部书目复验修正后；v1–v6保留"],
         ["生成日期", datetime.now().astimezone().isoformat(timespec="seconds")],
         ["数据来源", "data/review/mediacrawler_candidates.json"],
         ["候选总数", len(candidates)],
@@ -681,13 +688,14 @@ def main() -> None:
 
     external_records = EXTERNAL_RECORDS
     external = workbook.create_sheet("External Audit")
-    external.append(["id", "title", "library_status", "external_status", "checked_fields", "actual_source_urls", "evidence", "unresolved_fields"])
+    external.append(["id", "title", "library_status", "external_status", "applied_fields", "checked_fields", "actual_source_urls", "evidence", "unresolved_fields"])
     for record in external_records:
         book = library_by_id.get(record["id"], {})
         external.append([record["id"], book.get("title", ""), book.get("review_status", ""), record.get("status", ""),
+                         "; ".join(APPLIED_FIELDS.get(record["id"], [])),
                          "; ".join(record.get("checked_fields", [])), "; ".join(record.get("actual_source_urls", [])),
                          record.get("evidence", ""), "; ".join(record.get("unresolved_fields", []))])
-    style_sheet(external, {1: 30, 2: 30, 3: 16, 4: 20, 5: 40, 6: 75, 7: 85, 8: 45})
+    style_sheet(external, {1: 30, 2: 30, 3: 16, 4: 20, 5: 34, 6: 40, 7: 75, 8: 85, 9: 45})
 
     workbook.save(OUT_XLSX)
 

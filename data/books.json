@@ -34,12 +34,12 @@
       "featured": true,
       "added_at": "2026-12-03",
       "edition": "中文版具体版本待核对",
-      "notes": "DK为品牌/原版机构，简体中文版权页与版次未确认。"
+      "notes": "保留中文版ISBN/出版社/年为空；小布大猜书题名与DK品牌归属待版权页确认。英文Baby Faces Peekaboo!仅为相似候选，不等于已找到中文版。年龄0-1为项目编辑区间。"
     },
     {
       "id": "beng-beng-beng",
       "title": "蹦！",
-      "original_title": "",
+      "original_title": "ぴょーん",
       "author": "松冈达英",
       "illustrator": "松冈达英",
       "age_min": 0,
@@ -53,7 +53,7 @@
         "低幼",
         "重复"
       ],
-      "summary": "青蛙、兔子、小猫依次跳起来，配合简单鲜明的拟声词。画面主体大，情节轻，宝宝很容易把动作和声音连在一起。",
+      "summary": "青蛙、小猫等动物在翻页前后接连跳起来，反复出现的‘蹦’把声音和跳跃动作连在一起。构图简单、主体鲜明，可以边看边模仿动作。",
       "why_read": "只有少量关键词，却给了家长一个稳定、好模仿的共读节奏，适合还不太能坐很久的小宝宝。",
       "reading_tip": "每翻一页先停一拍，等宝宝看画面，再一起做“蹦”的动作和声音，不必一次读完。",
       "minutes": 3,
@@ -64,15 +64,16 @@
       "published_year": 2008,
       "source_type": "editorial_seed",
       "source_urls": [
-        "https://book.douban.com/subject/3299715/",
-        "https://openlibrary.org/isbn/9787539143507.json"
+        "https://openlibrary.org/isbn/9787539143507.json",
+        "http://zj.tsxcfw.com/bookshow.asp?id=2032739",
+        "https://www.poplar.co.jp/book/search/result/archive/2600001.html"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-03",
       "translator": "",
       "edition": "2008-10 简体中文版；蒲蒲兰绘本馆",
-      "notes": "蒲蒲兰为品牌，个人译者未确认。"
+      "notes": "保留二十一世纪出版社/9787539143507/2008主记录；馆配同ISBN2015-01为印次或编目差异，须版权页确认。译者个人未确认，不从品牌推断；年龄为项目编辑区间。"
     },
     {
       "id": "pat-the-bunny",
@@ -108,7 +109,7 @@
       "featured": false,
       "added_at": "2026-12-03",
       "edition": "中文版具体版本待核对",
-      "notes": "未确认简体中文版权页；原ISBN 9780307123405校验失败且OL404；英文Golden Books版不能当中文版。"
+      "notes": "保留中文书目空值。英文9780307120007有效且功能已核；原先9780307123405不得恢复。未取得正式简体单册，不建议转approved。年龄为项目编辑区间。"
     },
     {
       "id": "where-is-baby-bear",
@@ -124,8 +125,7 @@
       ],
       "tags": [
         "生活",
-        "躲猫猫",
-        "纸板书"
+        "躲猫猫"
       ],
       "summary": "围绕熟悉的日常生活展开，用简单句子和小动物角色带宝宝认识物品、动作和场景。画面亲切，文字有重复感。",
       "why_read": "孩子能在书里碰到自己每天见到的东西，容易产生“我认识”的回应，也方便家长联系真实生活。",
@@ -142,14 +142,14 @@
       "featured": false,
       "added_at": "2026-12-03",
       "edition": "中文版具体版本待核对",
-      "notes": "只确认15册套装，目录未读到藏猫猫；套装ISBN/年份不能下放给单册。"
+      "notes": "保留具体单册ISBN/出版社/年空值；不能将小熊宝宝15册的套装ISBN或目录属性下放给不存在于该目录的藏猫猫。题名可能混入别的作者/系列，须正式简体单册来源。"
     },
     {
       "id": "who-is-hiding",
       "title": "谁藏起来了",
-      "original_title": "",
-      "author": "五味太郎",
-      "illustrator": "五味太郎",
+      "original_title": "かくれているのだあれ?",
+      "author": "大西悟",
+      "illustrator": "大西悟",
       "age_min": 1,
       "age_max": 2,
       "categories": [
@@ -167,23 +167,28 @@
       "minutes": 6,
       "difficulty": "共读",
       "cover_url": "",
-      "isbn": "",
-      "publisher": "",
-      "published_year": 0,
+      "isbn": "9787539130507",
+      "publisher": "二十一世纪出版社",
+      "published_year": 2005,
       "source_type": "editorial_seed",
-      "source_urls": [],
-      "review_status": "pending",
+      "source_urls": [
+        "https://ndlsearch.ndl.go.jp/books/R100000002-Ia1000065287",
+        "https://openlibrary.org/isbn/9787539130507.json",
+        "https://www.sanmin.com.tw/product/index/001298284"
+      ],
+      "review_status": "approved",
       "featured": true,
       "added_at": "2026-12-03",
-      "edition": "中文版具体版本待核对",
-      "notes": "同名来源为大西悟、二十一世纪社，与本条五味太郎/明天社冲突；禁止错配。"
+      "edition": "2005-08 简体中文精装单册；蒲蒲兰绘本馆；同ISBN有2010-06现售/印次线索",
+      "notes": "仅在同时纠正作者/绘者/译者/定版字段后建议转approved；不能保留五味太郎再配该ISBN。已取得正式简体具体单册。译者为机构蒲蒲兰，不是个人；年龄为项目编辑区间。",
+      "translator": "蒲蒲兰"
     },
     {
       "id": "pu-pu-pu",
       "title": "噗～噗～噗",
-      "original_title": "",
-      "author": "长新太",
-      "illustrator": "长新太",
+      "original_title": "もこもこもこ",
+      "author": "谷川俊太郎",
+      "illustrator": "元永定正",
       "age_min": 1,
       "age_max": 2,
       "categories": [
@@ -193,24 +198,28 @@
       "tags": [
         "拟声词",
         "想象",
-        "无字书"
+        "抽象图画"
       ],
-      "summary": "从一个小小的声音开始，画面逐渐长出形状、颜色和意想不到的生物。故事几乎不依赖文字，孩子可以自己给画面命名。",
+      "summary": "画面中的形状随‘噗’等拟声词鼓起、变化和消失。书不为这些物体给出固定名称，也不讲常规情节，留下看图、发声和想象的空间。",
       "why_read": "它保护了幼儿天马行空的命名和想象，不急着纠正答案，让语言在游戏里自然发生。",
       "reading_tip": "每翻一页学一个声音，再问“你觉得它像什么”，接受孩子给出的任何答案。",
       "minutes": 5,
       "difficulty": "共读",
       "cover_url": "",
-      "isbn": "",
-      "publisher": "",
-      "published_year": 0,
+      "isbn": "9787544256209",
+      "publisher": "南海出版公司",
+      "published_year": 2012,
       "source_type": "editorial_seed",
-      "source_urls": [],
-      "review_status": "pending",
+      "source_urls": [
+        "https://ci.nii.ac.jp/ncid/BB11121176",
+        "https://www.sanmin.com.tw/product/index/002881572"
+      ],
+      "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-03",
-      "edition": "中文版具体版本待核对",
-      "notes": "同名来源为谷川俊太郎/元永定正、南海社，与本条长新太/少年儿童社冲突；禁止错配。"
+      "edition": "2012-03 简体中文精装第一版；爱心树绘本馆；单册",
+      "notes": "仅在同时纠正长新太错配及书目/摘要后建议转approved；已取得正式简体具体单册，不能把原错误身份直接通过。年龄为项目编辑区间。",
+      "translator": "猿渡静子"
     },
     {
       "id": "the-very-hungry-caterpillar",
@@ -240,8 +249,7 @@
       "published_year": 2008,
       "source_type": "editorial_seed",
       "source_urls": [
-        "https://openlibrary.org/isbn/9780399226908",
-        "https://book.douban.com/subject/3106707/",
+        "https://www.sanmin.com.tw/product/index/001155146",
         "https://openlibrary.org/isbn/9787533256739.json"
       ],
       "review_status": "approved",
@@ -249,7 +257,7 @@
       "added_at": "2026-12-03",
       "translator": "郑明进",
       "edition": "2008-04 精装版；信谊世界精选图画书",
-      "notes": "修复 Philomel/1969/9780399226908 英文混版；豆瓣与OL月份不同，年份一致。"
+      "notes": "保留2008/9787533256739/明天/郑明进；04与06月份为同ISBN编目差异，不强改年份。绘者本版署名及洞洞结构待内页核对。年龄为项目编辑区间。"
     },
     {
       "id": "brown-bear-brown-bear",
@@ -279,14 +287,15 @@
       "published_year": 2009,
       "source_type": "editorial_seed",
       "source_urls": [
-        "https://book.douban.com/subject/4005745/"
+        "https://www.sanmin.com.tw/product/index/000955642",
+        "https://www.abebooks.com/9787533258764/Brown-Bear-What-See-Chinese-7533258762/plp"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-03",
       "translator": "李坤珊",
       "edition": "2009-07 精装；单册",
-      "notes": "移除错配ISBN 9780805017908（实为Michelangelo）及英文字段。"
+      "notes": "保留2009/明天/9787533258764/李坤珊；注明该ISBN为中英双语精装单册。2020-11与其他同ISBN日期仅作印次/编目线索，不能把1991或2020当中文首版年。年龄为项目编辑区间。"
     },
     {
       "id": "guess-how-much-i-love-you",
@@ -316,9 +325,6 @@
       "published_year": 2005,
       "source_type": "editorial_seed",
       "source_urls": [
-        "https://openlibrary.org/isbn/9780763642641",
-        "https://openlibrary.org/works/OL58402W",
-        "https://book.douban.com/subject/1433640/",
         "https://openlibrary.org/isbn/9787532463459.json"
       ],
       "review_status": "approved",
@@ -326,7 +332,7 @@
       "added_at": "2026-12-03",
       "translator": "梅子涵",
       "edition": "2005-04 中文首版；单册",
-      "notes": "修复 Candlewick/1994 英文混版及无效ISBN 9780763642641；不标作者国籍。"
+      "notes": "保留少年儿童出版社/2005/9787532463459与梅子涵；不要把明天2008另ISBN混入。馆藏英文责任说明East Word与translator contributor梅子涵不一致，须版权页复核；年龄为项目编辑区间。"
     },
     {
       "id": "goodnight-moon",
@@ -356,16 +362,15 @@
       "published_year": 2014,
       "source_type": "editorial_seed",
       "source_urls": [
-        "https://openlibrary.org/isbn/9780060775258",
-        "https://book.douban.com/subject/25887978/",
-        "https://openlibrary.org/isbn/9787550230507.json"
+        "https://openlibrary.org/isbn/9787550230507.json",
+        "https://www.pandatree.com/greatchinesereads/book_detail_external/18"
       ],
       "review_status": "approved",
       "featured": true,
       "added_at": "2026-12-03",
       "translator": "阿甲",
-      "edition": "2014-06 简体中文版；单册",
-      "notes": "改为主流中文题名并定版2014版。"
+      "edition": "2014 简体中文第一版；单册（月份待版权页核对）",
+      "notes": "保留北京联合出版公司/2014/9787550230507；年龄为项目编辑判断。"
     },
     {
       "id": "where-the-wild-things-are",
@@ -395,21 +400,21 @@
       "published_year": 2014,
       "source_type": "editorial_seed",
       "source_urls": [
-        "https://openlibrary.org/isbn/9780060254926",
-        "https://openlibrary.org/works/OL2568879W",
-        "https://book.douban.com/subject/25872646/"
+        "http://www.chinasprout.com/shop/BSW570",
+        "https://www.ato-shoten.co.jp/index.php/product-31248.html",
+        "https://www.abebooks.co.uk/9787221119308/beasts-country-Chinese-Edition-Maurice-7221119309/plp"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-03",
       "translator": "宋珮",
       "edition": "2014-06 简体中文版；单册",
-      "notes": "移除英文字段及英文封面；绘者页未单列，保留作品层面署名。 绘者页未单列，清空以避免把作品作者惯例当成本版字段。"
+      "notes": "保留2014主记录及空illustrator；同ISBN亜東现售页2022-02可能为印次/编目差异，未读版权页不得覆盖2014。"
     },
     {
       "id": "grandfather-has-a-plan",
       "title": "爷爷一定有办法",
-      "original_title": "",
+      "original_title": "Something from Nothing",
       "author": "菲比·吉尔曼",
       "illustrator": "菲比·吉尔曼",
       "age_min": 3,
@@ -434,14 +439,16 @@
       "published_year": 2008,
       "source_type": "editorial_seed",
       "source_urls": [
-        "https://book.douban.com/subject/3187629/"
+        "https://www.dushu.com/book/11913653/",
+        "https://openlibrary.org/isbn/9787533257767.json",
+        "https://www.gslib.com.cn/gtgg/content_9883"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-03",
       "translator": "宋珮",
-      "edition": "2008-07 主记录；同ISBN另有2013-04印次线索",
-      "notes": "补齐ISBN/译者/来源；保留印次差异。"
+      "edition": "2008-07 精装简体中文版；信谊世界精选图画书；2013-04印次线索待版权页核对",
+      "notes": "2008-07与同ISBN后续印次不得混为矛盾；原题Something from Nothing由同ISBN OL英文题名支持，非用id译回。"
     },
     {
       "id": "ants-and-watermelon",
@@ -471,14 +478,16 @@
       "published_year": 2013,
       "source_type": "editorial_seed",
       "source_urls": [
-        "https://book.douban.com/subject/1436583/"
+        "https://openlibrary.org/isbn/9787539130453.json",
+        "https://www.gslib.com.cn/seg/chhhbgsh/content_9347",
+        "https://www.abebooks.com/9787539130453/Ants-Watermelon-Poplar-Picture-Book-7539130458/plp"
       ],
       "review_status": "approved",
       "featured": true,
       "added_at": "2026-12-03",
       "translator": "",
-      "edition": "2013-04 单册；蒲蒲兰绘本馆出品",
-      "notes": "统一出版社写法；个人译者未确认，不把品牌当译者。"
+      "edition": "简体中文单册；蒲蒲兰绘本馆；现记录2013印次待核对，月份不定",
+      "notes": "图书馆译者栏确列机构蒲蒲兰，不是擅把品牌当译者。若字段允许机构译者可补蒲蒲兰；若只收个人继续空值并备注机构署名。2013年暂不强改。"
     },
     {
       "id": "swimmy",
@@ -508,19 +517,21 @@
       "published_year": 2010,
       "source_type": "editorial_seed",
       "source_urls": [
-        "https://book.douban.com/subject/4237559/"
+        "http://www.chinasprout.com/shop/BSE065",
+        "http://222.179.22.23:19091/InDigLib/frontV2/BookDetail.action?metaid=900066653&metatable=i_biblios",
+        "https://www.leolionni.com/books"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-03",
       "translator": "彭懿",
-      "edition": "2010-01 简体中文版；单册",
-      "notes": "不与2005版9787544238854混用。"
+      "edition": "2010 简体中文精装单册；同ISBN馆藏有2019重印（首印月份待核对）",
+      "notes": "保留2010，不把2019重印或1963原作年当中文版年；不与2005 ISBN混用。绘者为作品层面作者兼绘者，目前本版责任说明未完整。"
     },
     {
       "id": "frederick",
       "title": "田鼠阿佛",
-      "original_title": "Frédéric",
+      "original_title": "Frederick",
       "author": "李欧·李奥尼",
       "illustrator": "李欧·李奥尼",
       "age_min": 4,
@@ -545,19 +556,21 @@
       "published_year": 2010,
       "source_type": "editorial_seed",
       "source_urls": [
-        "https://book.douban.com/subject/4744788/"
+        "https://aadl.org/catalog/record/10216263",
+        "http://www.chinasprout.com/shop/BSW067",
+        "https://www.leolionni.com/books"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-03",
       "translator": "阿甲",
       "edition": "2010 单册；李欧·李奥尼作品集",
-      "notes": "补齐ISBN/译者/来源；月份线索冲突，仅保留年份。"
+      "notes": "修正原作名Frédéric为Frederick；保留中文ISBN/南海/2010。阿甲在馆藏列附加责任，未取得完整MARC译者角色；绘者本版署名待核对。"
     },
     {
       "id": "frog-and-toad",
       "title": "青蛙和蟾蜍：好朋友",
-      "original_title": "Frog and Toad",
+      "original_title": "Frog and Toad Are Friends",
       "author": "阿诺德·洛贝尔",
       "illustrator": "阿诺德·洛贝尔",
       "age_min": 5,
@@ -571,7 +584,7 @@
         "友情",
         "幽默"
       ],
-      "summary": "青蛙和蟾蜍用各自不同的方式面对写信、等信、找纽扣和克服害怕。几个短篇既幽默又体贴，适合从图画书过渡到自主阅读。",
+      "summary": "五个短篇讲青蛙和蟾蜍一起迎接春天、讲故事、找遗失的纽扣、游泳和等信。性格不同的朋友在日常小事中互相体贴，带来幽默而温暖的阅读体验。",
       "why_read": "每篇长度适中，孩子能获得读完一个故事的成就感，也能理解朋友之间不必一样也能相处。",
       "reading_tip": "让孩子自己读一篇，遇到不认识的字先猜；读完后问“青蛙和蟾蜍哪里不一样，为什么还是朋友”。",
       "minutes": 15,
@@ -586,7 +599,7 @@
       "featured": true,
       "added_at": "2026-12-03",
       "edition": "中文版具体版本待核对",
-      "notes": "只确认明天社全四册套装；单册《好朋友》ISBN/译者/年份未确认。"
+      "notes": "简体具体单册尚未定版；保留出版字段空值，不能用全四册ISBN9787533260897给好朋友单册。克服害怕情节不属于该册目录；年龄为项目编辑区间。"
     },
     {
       "id": "the-magic-school-bus",
@@ -616,14 +629,16 @@
       "published_year": 2018,
       "source_type": "editorial_seed",
       "source_urls": [
-        "https://book.douban.com/subject/35785568/"
+        "https://www.hongniba.com.cn/bookclub/bookinfo.jsp?bookid=30014931&module=search",
+        "http://www.chinasprout.com/shop/BLC001",
+        "https://givingtreepg.antlibrary.my/book/671/%E7%A5%9E%E5%A5%87%E6%A0%A1%E8%BD%A6-%E5%9C%A8%E4%BA%BA%E4%BD%93%E4%B8%AD%E6%B8%B8%E8%A7%88-%E5%9B%BE%E7%94%BB%E4%B9%A6"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-03",
       "translator": "",
       "edition": "2018-05 神奇校车·图画书版；单册",
-      "notes": "不与2011阅读版、2022拼音版混用；个人译者未确认。"
+      "notes": "2018-05有含逐册ISBN的套装商品证据，单册版权页仍待核实；译者机构蒲公英童书馆在套装列出，个人译者未知，不直接填给单册。项目年龄5-6为编辑判断。"
     },
     {
       "id": "the-gruffalo",
@@ -653,16 +668,16 @@
       "published_year": 2005,
       "source_type": "editorial_seed",
       "source_urls": [
-        "https://openlibrary.org/isbn/9780333710932",
-        "https://openlibrary.org/works/OL1938178W",
-        "https://book.douban.com/subject/1322752/"
+        "http://dreamkidland.org/book/3226/detail",
+        "http://www.queshu.com/book/15544777/",
+        "https://www.panmacmillan.com/news/new-gruffalo-book-2026"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-03",
       "translator": "任溶溶",
       "edition": "2005-05 简体中文版；单册",
-      "notes": "移除英文字段及英文封面；绘者按书目页绘者栏保留。"
+      "notes": "保留2005-05中文单册记录；OL/Abe同ISBNall30/1991为冲突编目噪声，未读版权页不能强改ISBN或年。绘者艾赛尔·薛弗勒是音译变体，具体中文来源写阿克塞尔·舍夫勒，可按项目人名规范统一，但不是换人。年龄为编辑判断。"
     },
     {
       "id": "hug",
@@ -693,14 +708,16 @@
       "published_year": 2018,
       "source_type": "cross_platform_review",
       "source_urls": [
-        "https://book.douban.com/subject/30709588/",
-        "https://openlibrary.org/isbn/9787533296049.json"
+        "https://www.chinesebookonline.com/store/product/63321/%E6%8A%B1%E6%8A%B1_%E7%B2%BE_%E7%AE%80%E4%BD%93_%E7%89%88.html",
+        "https://www.lovecommunity.my/index.php?route=product/product&product_id=4746",
+        "https://www.jezalborough.com/bobo/hug.html",
+        "https://www.abebooks.com/9787533296049/7533296044/plp"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-03",
       "edition": "2018-02 新版精装；信谊宝宝起步走；单册",
-      "notes": "跨平台候选已按定版入库；证据为B级可靠书目页。"
+      "notes": "保留2018-02新版精装ISBN9787533296049；Abe2017/2017-11与2018商品记录的印次关系待核实，不强改。译者现信谊编辑部有同ISBN商品支持，Abe上谊编辑部不据其强改。年龄为项目编辑判断，非官方。"
     },
     {
       "id": "my-dad",
@@ -720,7 +737,7 @@
         "睡前",
         "家庭"
       ],
-      "summary": "孩子用充满想象的比喻介绍自己的爸爸：他像马一样能吃，像房子一样高大，也能在夜里变得温柔。熟悉的日常藏在夸张画面里。",
+      "summary": "孩子用充满想象的比喻介绍自己的爸爸：他什么都不怕，吃得像马一样多，既强壮又温柔。夸张幽默的画面最后落在爸爸拥抱孩子、彼此表达爱的场景里。",
       "why_read": "它让孩子练习观察和表达自己眼中的家人。比喻不按常理，却不要求孩子逐句解释，适合一起看图找细节。",
       "reading_tip": "每翻一页先问“爸爸像什么”，再读文字；读完后让孩子用一种动物或东西形容自己的家人。",
       "minutes": 7,
@@ -731,14 +748,14 @@
       "published_year": 2007,
       "source_type": "cross_platform_review",
       "source_urls": [
-        "https://book.douban.com/subject/2117875/",
+        "https://m.7jia8.com/book/108.html",
         "https://openlibrary.org/isbn/9787543464582.json"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-03",
       "edition": "2007-04 精装；启发精选国际大师名作绘本；单册",
-      "notes": "OL同ISBN记2012-01-01，与豆瓣2007-04冲突；采用豆瓣首版2007，2012视为重印/编目差异。"
+      "notes": "删除摘要中无官方故事依据的在夜里时间限定；保留2007主记录待版权页，不将OL同ISBN2012自动当首版。官方2-8也不覆盖项目2-3编辑区间。"
     },
     {
       "id": "my-mum",
@@ -758,7 +775,7 @@
         "家庭",
         "睡前"
       ],
-      "summary": "孩子眼中的妈妈会做饭、会打扮，也会在夜深时变得柔软。她有许多模样，始终是孩子熟悉、安心的那个人。",
+      "summary": "孩子眼中的妈妈是棒极了的厨师、画家和园艺师，歌声像天使，吼起来像狮子，又像蝴蝶一样漂亮、像沙发一样舒适。幽默的比喻和画面表现妈妈的多种模样，以及她始终爱着孩子。",
       "why_read": "画面把妈妈的日常能力和可爱糗事放在一起，孩子容易发现家人的不同侧面，也愿意说说自己看到的妈妈。",
       "reading_tip": "读到妈妈变换服装和职业时停一下，让孩子猜下一页；最后请孩子说出妈妈今天做过的一件小事。",
       "minutes": 7,
@@ -769,14 +786,14 @@
       "published_year": 2007,
       "source_type": "cross_platform_review",
       "source_urls": [
-        "https://book.douban.com/subject/2121010/",
+        "https://m.7jia8.com/book/109.html",
         "https://openlibrary.org/isbn/9787543464575.json"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-03",
       "edition": "2007-04 精装；启发精选国际大师名作绘本；单册",
-      "notes": "原作名My Mum；豆瓣与OL月份不一致，年份一致。"
+      "notes": "删除无官方情节证据的夜深时间限定；保留2007年，01-04与04月份差异待版权页。官方2-8不覆盖项目2-3编辑区间。"
     },
     {
       "id": "tales-from-oak-forest",
@@ -808,13 +825,14 @@
       "published_year": 2024,
       "source_type": "cross_platform_review",
       "source_urls": [
-        "https://book.douban.com/subject/36794594/"
+        "https://www.sanmin.com.tw/product/index/013601923",
+        "http://sh.tsxcfw.com/bookshow.asp?id=3026258"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-03",
       "edition": "2024-01 大师经典翻翻书；全8册纸板书；乐乐趣出品",
-      "notes": "按全8册套书一条记录；不与3/5/6/11册组合混用。OL该ISBN返回404，仅豆瓣直接书目证据，等级B-。",
+      "notes": "原来仅豆瓣B-的局面已补同ISBN正规商品和馆配互证，可保留全8册一条/2024/未来/林小惠；不是单册ISBN。八册目录与纸板材质待出版目录或实物，年龄为项目编辑区间。",
       "volumes": [
         "獾的乐队",
         "鼹鼠的眼镜丢了",
@@ -844,7 +862,7 @@
         "善意",
         "原创绘本"
       ],
-      "summary": "小兔子误打误撞走进狼先生的面包店，从害怕到留下来学做面包。香气、炉火和日常劳动，让两个本应戒备的角色慢慢靠近。",
+      "summary": "夜深了，寻找美味的小白兔走进狼先生的流动面包店。两个各怀忧虑的角色在教与学做面包的相处中，渐渐增进理解和信任，一起追寻理想。",
       "why_read": "故事把善意放进具体动作里：揉面、等待、分享。孩子能看到害怕如何被熟悉感替代，也能理解认真做事本身的价值。",
       "reading_tip": "读到狼先生出现时停一下，让孩子猜小兔子会怎么做；读完一起闻一闻家里的面包或饭菜，说说是谁做的。",
       "minutes": 8,
@@ -855,14 +873,15 @@
       "published_year": 2022,
       "source_type": "a1_review",
       "source_urls": [
-        "https://book.douban.com/subject/36024643/",
+        "https://www.sanmin.com.tw/product/index/010785738",
+        "https://m.bookdao.com/book.aspx?bookid=4057627",
         "https://openlibrary.org/isbn/9787559663238.json"
       ],
       "review_status": "approved",
       "featured": false,
       "added_at": "2026-12-04",
       "edition": "2022-08 精装；浪花朵朵原创绘本系列；单册",
-      "notes": "A1 单册；豆瓣字段与 Open Library 同 ISBN 记录互证。年龄为项目编辑判断，非出版社官方年龄。"
+      "notes": "保留2022-08/北京联合/9787559663238精装第一版；OL仅题名/ISBN，撤销作者出版社年份由OL互证的表述。Welcome to the Best Bakery目前仅英文并列商品题名，非已核外文原作；绘者与品牌系列待责任页。年龄为项目编辑区间。"
     },
     {
       "id": "tuesday",

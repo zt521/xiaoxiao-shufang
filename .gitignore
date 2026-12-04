@@ -23,5 +23,7 @@ data/review/a3_research_group1.json
 data/review/a3_reopened_group1.json
 data/review/a3_reopened_group2.json
 data/review/external_audit_group1.json
+data/review/audit_evidence/
 
 !data/review/manual_review_2026-12-03_v6_public.xlsx
+!data/review/manual_review_2026-12-03_v7_public.xlsx
