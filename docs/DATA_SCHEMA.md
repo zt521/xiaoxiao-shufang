@@ -111,7 +111,7 @@ python scripts/build_data.py
 
 ## 7. 校验与回滚
 
-最终台账联动复核可运行 `python scripts/audit_final_library.py`；它以 v8 工作簿为当前快照、v7 为上一版对照，校验162条决策关联及公开数据，不代替外部书目核查。工作簿脚本需要 `openpyxl`（`python -m pip install openpyxl`）。
+最终台账联动复核可运行 `python scripts/audit_final_library.py`；它以 v9 工作簿为当前快照、v8 为上一版对照，校验162条决策关联及公开数据，不代替外部书目核查。工作簿脚本需要 `openpyxl`（`python -m pip install openpyxl`）。
 
 ```powershell
 python scripts/build_data.py

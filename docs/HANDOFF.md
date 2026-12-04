@@ -1,7 +1,7 @@
 # 小小书架 · 项目交接文档
 
 > 交接日期：2026-12-04
-> 项目阶段：网页版首版完成，A0–A3全部候选形成决策；A3重开补证后6本入库；外部书目复验第1、2组共46条已按建议修正；全库本地最终复核完成；归档项和4条pending待补具体版证据
+> 项目阶段：网页版首版完成，A0–A3全部候选形成决策；A3重开补证后6本入库；外部书目复验第1、2、3组共69条已按建议修正；全库本地最终复核完成；归档项和4条pending待补具体版证据
 > 文档目标：让新的维护者不依赖原开发者，也能启动、更新、采集、审核、部署和回滚项目
 
 ---
@@ -19,7 +19,7 @@
 | 模块 | 状态 | 说明 |
 |---|---|---|
 | 响应式网页版 | 已完成 | 桌面与手机布局均已验证 |
-| 公共书库 | 92 本已发布 + 4 本待核 | A0–A3定版完成；A3重开补证新增5本；外部复验第1组修正后2本转approved；96条记录中92条approved；全库本地一致性复核通过 |
+| 公共书库 | 92 本已发布 + 4 本待核 | A0–A3定版完成；A3重开补证新增5本；外部复验第1组修正后2本转approved；第2、3组只改字段；96条记录中92条approved；全库本地一致性复核通过 |
 | 年龄筛选 | 已完成 | 0–1、1–2、2–3、3–4、4–5、5–6 |
 | 主题筛选与搜索 | 已完成 | 支持书名、作者、简介、标签搜索 |
 | 随机选书 | 已完成 | 可从当前年龄范围随机抽一本 |
@@ -32,7 +32,7 @@
 | 四平台首轮采集 | 已完成 | 原始 192 正文 / 836 评论 |
 | 过滤后数据 | 已完成 | 180 正文 / 806 评论 |
 | 候选书目 | 162 个 | 原始采集状态保持历史needs_review；最终决策为78通过、7合并、22排除、55补证归档 |
-| 人工审核队列 | A0–A3全部决策 | v8工作簿已回填A0 12 + A1 63 + A2 75 + A3 12（6通过/6归档）；v7保留为上一版快照；无待审核 |
+| 人工审核队列 | A0–A3全部决策 | v9工作簿已回填A0 12 + A1 63 + A2 75 + A3 12（6通过/6归档）；v8保留为上一版快照；无待审核 |
 | 免费部署 | 文档就绪 | Cloudflare Pages / GitHub Pages |
 | 小程序 | 未开发 | 仅架构规划 |
 | Android | 未开发 | 建议先 PWA / TWA |
@@ -266,9 +266,9 @@ python scripts/process_mediacrawler.py
 
 - `data/review/mediacrawler_candidates.json`
 - `data/review/mediacrawler_report.md`
-- `data/review/manual_review_2026-12-03_v8_public.xlsx`：当前公开仓库版主工作簿，已移除平台 Evidence 表
-- `data/review/manual_review_2026-12-03_v8.csv`：同结构导出
-- `data/review/manual_review_2026-12-03_v8.xlsx`：当前本地证据副本，含 Evidence 与 External Audit 表，已被 `.gitignore` 排除
+- `data/review/manual_review_2026-12-03_v9_public.xlsx`：当前公开仓库版主工作簿，已移除平台 Evidence 表
+- `data/review/manual_review_2026-12-03_v9.csv`：同结构导出
+- `data/review/manual_review_2026-12-03_v9.xlsx`：当前本地证据副本，含 Evidence 与 External Audit 表，已被 `.gitignore` 排除
 - `data/review/manual_review_2026-12-03_v7_public.xlsx`、`v7.xlsx`、`v7.csv`：上一版快照，保留不覆盖
 - `data/review/manual_review_2026-12-03_v6_public.xlsx`、`v6.xlsx`、`v6.csv`：更早快照，保留不覆盖
 - `data/review/manual_review_2026-12-03_v5_public.xlsx`、`v5.xlsx`、`v5.csv`：上一版快照，保留不覆盖
@@ -359,7 +359,7 @@ python scripts/process_mediacrawler.py
 - 是否存在明显负面体验
 - 是否为原创/AI/自制内容
 
-审核工作簿：`data/review/manual_review_2026-12-03_v8.xlsx`。`A0`–`A3` 共162条已形成决策；A3的12条中6条单册入库（5条为2026-12-04重开补证后新增）、6条补证归档。外部复验第1、2组共46条修正已回填（见 `external_audit_group1_applied.json`、`external_audit_group2_applied.json`），其余50条尚未外部重验。下一步只针对归档和pending补证；候选的 `source_urls` 是 B 层平台线索，不能直接当书目权威。
+审核工作簿：`data/review/manual_review_2026-12-03_v9.xlsx`。`A0`–`A3` 共162条已形成决策；A3的12条中6条单册入库（5条为2026-12-04重开补证后新增）、6条补证归档。外部复验第1、2、3组共69条修正已回填（见 `external_audit_group1_applied.json`、`external_audit_group2_applied.json`、`external_audit_group3_applied.json`），其余27条（第4组22条 + A3五本）尚未外部重验。下一步只针对归档和pending补证；候选的 `source_urls` 是 B 层平台线索，不能直接当书目权威。
 
 ---
 
@@ -509,6 +509,7 @@ python scripts/build_data.py
 - [x] 已完成 `A3` 12条审核（v8）：6条入库（含重开补证5条）、6条补证归档
 - [x] 已完成外部书目复验第1组23条修正（2本转approved，5条conflict字段纠正）
 - [x] 已完成外部书目复验第2组23条修正（补2个缺失年份、2条机构译者、3条删去无据装帧断言）
+- [x] 已完成外部书目复验第3组23条修正（18条摘要按同ISBN页简介改写、7条推荐语/共读动作同步、3条删装帧断言、11条补页数、4条只留年份）
 - [x] 全库96条本地最终复核通过；92条公开数据与台账一致；外部逐本重验只覆盖 External Audit 列出的部分
 - [ ] 已从 `A3` 继续剩余常规候选审核
 - [ ] 已检查四个平台登录态
