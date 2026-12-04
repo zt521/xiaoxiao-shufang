@@ -91,6 +91,7 @@ python scripts/process_mediacrawler.py
 - [A3重开定版/归档](data/review/a3_reopened_finalization_2026-12-04.md)
 - [外部复验第1组修正](data/review/external_audit_group1_fix_2026-12-04.md)
 - [外部复验第2组修正](data/review/external_audit_group2_fix_2026-12-04.md)
+- [A3 五本平台内容复核](data/review/a3_platform_content.md)
 - [外部复验第4组修正](data/review/external_audit_group4_fix_2026-12-04.md)
 - [外部复验第4组报告](data/review/external_audit_group4.md)
 - [外部复验第3组修正](data/review/external_audit_group3_fix_2026-12-04.md)

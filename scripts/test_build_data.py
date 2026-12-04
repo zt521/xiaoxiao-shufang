@@ -122,6 +122,27 @@ class BuildDataTests(unittest.TestCase):
             for field in ("edition", "summary", "why_read", "reading_tip"):
                 self.assertNotIn("待核", book[field])
                 self.assertNotIn("两说", book[field])
+        # A3 platform-content review: summaries re-anchored to parent-account read-alouds
+        # on Douyin / Xiaohongshu (two or more posts agreeing per plot beat).
+        self.assertIn("马厩", all_by_id["a3-farm-sounds"]["summary"])
+        self.assertIn("公鸡在篱笆上打鸣", all_by_id["a3-farm-sounds"]["summary"])
+        self.assertIn("怀疑自己", all_by_id["a3-i-like-myself"]["summary"])
+        self.assertNotIn("模仿", all_by_id["a3-i-like-myself"]["summary"])
+        self.assertNotIn("模仿失败", all_by_id["a3-i-like-myself"]["why_read"])
+        self.assertIn("鬃毛", all_by_id["a3-i-am-a-cat"]["summary"])
+        self.assertIn("我是一只猫", all_by_id["a3-i-am-a-cat"]["summary"])
+        self.assertIn("小甜饼", all_by_id["a3-my-lucky-day"]["summary"])
+        self.assertIn("累昏", all_by_id["a3-my-lucky-day"]["summary"])
+        self.assertIn("门牙", all_by_id["a3-where-is-my-tooth"]["summary"])
+        self.assertIn("新牙", all_by_id["a3-where-is-my-tooth"]["summary"])
+        for platform_id in (
+            "a3-farm-sounds", "a3-i-like-myself", "a3-i-am-a-cat",
+            "a3-my-lucky-day", "a3-where-is-my-tooth",
+        ):
+            book = all_by_id[platform_id]
+            self.assertIn("2026-12-04 内容复核", book["notes"])
+            urls = " ".join(book["source_urls"])
+            self.assertTrue("douyin.com" in urls or "xiaohongshu.com" in urls)
         a3 = next(book for book in approved if book["id"] == "a3-ol27120705m")
         self.assertEqual(a3["isbn"], "9787543464612")
         self.assertEqual(a3["published_year"], 2007)
