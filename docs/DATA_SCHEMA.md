@@ -46,7 +46,8 @@ python scripts/build_data.py
 | `publisher` | string | 否 | 出版社 |
 | `published_year` | integer | 是 | 出版年，未知写 0 |
 | `source_type` | string | 是 | `editorial_seed`、`cross_platform_review`、`a1_review`、`a2_review`、`a3_review`等已审核来源 |
-| `source_urls` | string[] | 是 | 书目核对来源；approved 至少一条 |
+| `source_urls` | string[] | 是 | 书目核对来源；approved 至少一条，或改填 `source_note` |
+| `source_note` | string | 否 | 站长/维护者亲自核对的来源说明；没有可公开链接时用它替代 `source_urls` |
 | `content_sources` | string[] | 否 | 内容参考链接（朗读视频、百科、书评），只用于核对情节，不参与书目核验；详情页单独显示为「内容参考」 |
 | `edition` | string | 否 | 版次、装帧、丛书或套装册数；未核实的版次序号不写入，只在文字里注明来源 |
 | `volumes` | string[] | 否 | 仅套书使用，按阅读顺序列出分册 |

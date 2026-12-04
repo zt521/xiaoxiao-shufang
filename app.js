@@ -162,7 +162,7 @@
             <button class="button button-primary" type="button" data-favorite-id="${escapeHTML(book.id)}" aria-pressed="${isFavorite}">${isFavorite ? "♥ 已收藏" : "♡ 收藏这本书"}</button>
             <button class="button button-quiet" type="button" data-share-id="${escapeHTML(book.id)}">复制分享链接</button>
           </div>
-          ${sources.length ? `<p class="detail-source">书目来源：${sources.map((url, index) => `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">来源 ${index + 1}</a>`).join(" · ")}<br>推荐理由由小小书架编辑整理。</p>` : `<p class="detail-source">书目信息待补充来源；推荐理由由小小书架编辑整理。</p>`}
+          ${sources.length ? `<p class="detail-source">书目来源：${sources.map((url, index) => `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">来源 ${index + 1}</a>`).join(" · ")}<br>推荐理由由小小书架编辑整理。</p>` : (book.source_note ? '<p class="detail-source">来源：' + escapeHTML(book.source_note) + '<br>推荐理由由小小书架编辑整理。</p>' : '<p class="detail-source">书目信息待补充来源；推荐理由由小小书架编辑整理。</p>')}
           ${contentSources.length ? `<p class="detail-source detail-content-source">内容参考：${contentSources.map((url, index) => `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">参考 ${index + 1}</a>`).join(" · ")}<br>用于核对情节，不作为书目依据。</p>` : ""}
         </div>
       </div>`;

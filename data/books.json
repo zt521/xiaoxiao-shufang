@@ -4,10 +4,10 @@
   "books": [
     {
       "id": "baby-touch-peekaboo",
-      "title": "小布大猜书：猜猜我是谁",
+      "title": "猜猜我是谁洞洞游戏书",
       "original_title": "",
-      "author": "DK 出版社",
-      "illustrator": "",
+      "author": "尼娜·兰登",
+      "illustrator": "尼娜·兰登",
       "age_min": 0,
       "age_max": 1,
       "categories": [
@@ -25,16 +25,18 @@
       "minutes": 3,
       "difficulty": "陪读",
       "cover_url": "",
-      "isbn": "",
-      "publisher": "",
-      "published_year": 0,
+      "isbn": "9787534463839",
+      "publisher": "中信出版社",
+      "published_year": 2022,
       "source_type": "editorial_seed",
       "source_urls": [],
-      "review_status": "pending",
+      "review_status": "approved",
       "featured": true,
       "added_at": "2026-12-03",
-      "edition": "中文版具体版本待核对",
-      "notes": "来源：站长亲自查找（2026-12-04）。站长提供 ISBN 9787521734218、中信出版社、2022、张芳译，但该 ISBN 检索指向《发条外婆》（杨明悦，中信出版集团，2026-6，40 页精装），与本条不符；暂不录入该号，保持 pending 待确认。"
+      "edition": "2022-03 简体中文；洞洞游戏书；单册",
+      "notes": "来源：站长亲自查找（2026-12-04）。尼娜·兰登著绘，张芳译，中信出版社 2022-03，ISBN 9787534463839；题名按站长更正为《猜猜我是谁洞洞游戏书》。年龄为项目编辑区间。",
+      "translator": "张芳",
+      "source_note": "站长亲自查找（2026-12-04）"
     },
     {
       "id": "beng-beng-beng",

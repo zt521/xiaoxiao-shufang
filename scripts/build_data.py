@@ -79,6 +79,9 @@ def main() -> None:
             parts = urlsplit(url)
             if url != url.strip() or parts.scheme not in ("http", "https") or not parts.netloc:
                 fail(f"{where}: source_urls must contain absolute HTTP(S) URLs")
+        if "source_note" in book:
+            if not isinstance(book["source_note"], str) or not book["source_note"].strip():
+                fail(f"{where}: source_note must be a non-empty string")
         if "content_sources" in book:
             if not isinstance(book["content_sources"], list) or not all(isinstance(item, str) for item in book["content_sources"]):
                 fail(f"{where}: content_sources must be a string list")
@@ -92,8 +95,8 @@ def main() -> None:
             fail(f"{where}: age_min/age_max must be integers")
         if (book["age_min"], book["age_max"]) not in AGE_BANDS:
             fail(f"{where}: age range must be exactly one of 0-1, 1-2, 2-3, 3-4, 4-5, 5-6")
-        if not book["source_urls"]:
-            fail(f"{where}: approved books need at least one bibliographic source")
+        if not book["source_urls"] and not book.get("source_note"):
+            fail(f"{where}: approved books need a source_url or a source_note")
         title_key = (book["title"].strip(), book["author"].strip())
         if title_key in seen_titles:
             fail(f"{where}: duplicate title+author with {seen_titles[title_key]}")

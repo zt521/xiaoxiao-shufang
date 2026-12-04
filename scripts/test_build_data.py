@@ -32,8 +32,8 @@ class BuildDataTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         approved = [book for book in books if book["review_status"] == "approved"]
         pending = {book["id"] for book in books if book["review_status"] == "pending"}
-        self.assertEqual(pending, {"baby-touch-peekaboo"})
-        self.assertEqual(len(approved), 94)
+        self.assertEqual(pending, set())
+        self.assertEqual(len(approved), 95)
         reopened = {
             "a3-farm-sounds": "9787544857796",
             "a3-i-like-myself": "9787556207121",
@@ -69,6 +69,11 @@ class BuildDataTests(unittest.TestCase):
         self.assertEqual(all_by_id["frog-and-toad"]["isbn"], "9787533260897")
         self.assertEqual(all_by_id["pat-the-bunny"]["publisher"], "Golden Books")
         self.assertEqual(all_by_id["where-is-baby-bear"]["review_status"], "rejected")
+        xiaobu = all_by_id["baby-touch-peekaboo"]
+        self.assertEqual(xiaobu["title"], "猜猜我是谁洞洞游戏书")
+        self.assertEqual(xiaobu["isbn"], "9787534463839")
+        self.assertEqual(xiaobu["source_urls"], [])
+        self.assertEqual(xiaobu["source_note"], "站长亲自查找（2026-12-04）")
         self.assertNotIn("纸板书", all_by_id["where-is-baby-bear"]["tags"])
         # Group-2 external audit: filled years, institution translator, visible edition wording.
         self.assertEqual(all_by_id["a2-36242679"]["published_year"], 2023)
@@ -167,7 +172,7 @@ class BuildDataTests(unittest.TestCase):
         self.assertEqual(len(oak["volumes"]), 8)
         self.assertEqual(oak["volumes"][5], "小兔子睡午觉")
         self.assertTrue(all(not book["cover_url"] for book in books))
-        self.assertTrue(all(book["source_urls"] for book in approved))
+        self.assertTrue(all(book["source_urls"] or book.get("source_note") for book in approved))
         self.assertTrue(all((book["age_min"], book["age_max"]) in build_data.AGE_BANDS for book in approved))
         isbns = [book["isbn"] for book in books if book["isbn"]]
         self.assertEqual(len(isbns), len(set(isbns)))
@@ -190,6 +195,7 @@ class BuildDataTests(unittest.TestCase):
         bad = dict(base, age_min=0, age_max=2)
         cases.append(bad)
         bad = dict(base, source_urls=[])
+        bad.pop("source_note", None)
         cases.append(bad)
         bad = dict(base, author=" Leading space")
         cases.append(bad)
